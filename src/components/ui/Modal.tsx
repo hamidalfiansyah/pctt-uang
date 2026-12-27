@@ -1,0 +1,96 @@
+import React, { useEffect } from 'react';
+import { X } from 'lucide-react';
+
+interface ModalProps {
+  open: boolean;
+  onClose: () => void;
+  title: string;
+  subtitle?: string;
+  maxWidthClass?: string;
+  footer?: React.ReactNode;
+  children: React.ReactNode;
+}
+
+export function Modal({
+  open,
+  onClose,
+  title,
+  subtitle,
+  maxWidthClass = 'max-w-lg',
+  footer,
+  children,
+}: ModalProps) {
+  useEffect(() => {
+    if (!open) return;
+    const handleKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', handleKey);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', handleKey);
+    };
+  }, [open, onClose]);
+
+  if (!open) return null;
+
+  return (
+    <div
+      className="fixed inset-0 z-50 flex items-end justify-center sm:items-center sm:p-4"
+      role="dialog"
+      aria-modal="true"
+      aria-label={title}
+    >
+      <div
+        className="absolute inset-0 bg-black/75 backdrop-blur-xs"
+        onClick={onClose}
+      />
+      <div
+        className={`relative z-10 flex w-full ${maxWidthClass} max-h-[90dvh] flex-col overflow-hidden rounded-t-3xl sm:rounded-2xl border-t sm:border border-[#232E25] bg-[#111612] text-[#F4F7F4] animate-sheet-up sm:animate-fade-up`}
+      >
+        {/* Pinned Header + mobile grab handle */}
+        <div className="shrink-0 border-b border-[#232E25] bg-[#111612]">
+          <div className="sm:hidden flex justify-center pt-2.5 pb-0.5">
+            <div className="h-1 w-10 rounded-full bg-[#2F3E32]" />
+          </div>
+          <div className="flex items-center justify-between gap-3 px-4 py-3 sm:px-5 sm:py-4">
+            <div className="min-w-0">
+              <h2 className="font-display text-base font-semibold tracking-tight text-[#F4F7F4] truncate">
+                {title}
+              </h2>
+              {subtitle ? (
+                <p className="mt-0.5 text-xs text-[#9AA89D] truncate">{subtitle}</p>
+              ) : null}
+            </div>
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label="Tutup dialog"
+              className="flex h-11 w-11 sm:h-9 sm:w-9 -mr-1.5 sm:mr-0 shrink-0 items-center justify-center rounded-xl sm:rounded-lg text-[#9AA89D] transition-colors active:bg-[#1B241D] hover:bg-[#1B241D] hover:text-[#F4F7F4]"
+            >
+              <X className="h-5 w-5 sm:h-4 sm:w-4" />
+            </button>
+          </div>
+        </div>
+
+        {/* Scrollable body */}
+        <div
+          className={`flex-1 overflow-y-auto overscroll-contain p-4 sm:p-5 ${
+            footer ? '' : 'pb-[calc(1.25rem+env(safe-area-inset-bottom,0px))] sm:pb-5'
+          }`}
+        >
+          {children}
+        </div>
+
+        {/* Optional pinned bottom sheet footer for thumb-zone actions */}
+        {footer ? (
+          <div className="shrink-0 border-t border-[#232E25] bg-[#111612] px-4 py-3 pb-[calc(0.75rem+env(safe-area-inset-bottom,0px))] sm:px-5 sm:py-4 sm:pb-4">
+            {footer}
+          </div>
+        ) : null}
+      </div>
+    </div>
+  );
+}
