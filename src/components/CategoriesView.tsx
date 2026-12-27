@@ -646,6 +646,7 @@ export function CategoriesView({
           open={catModalOpen}
           onClose={savingCat ? () => {} : () => setCatModalOpen(false)}
           title={editingCat ? 'Edit Kategori Iuran' : 'Buat Kategori Iuran'}
+          subtitle="Atur nama, periode, dan status kategori"
           maxWidthClass="max-w-md"
           footer={
             <div className="grid grid-cols-2 gap-2.5 sm:flex sm:items-center sm:justify-end">
@@ -918,6 +919,7 @@ export function CategoriesView({
         open={catModalOpen}
         onClose={savingCat ? () => {} : () => setCatModalOpen(false)}
         title={editingCat ? 'Edit Kategori Iuran' : 'Buat Kategori Iuran Baru'}
+        subtitle="Atur nama, periode, dan status kategori"
         maxWidthClass="max-w-md"
         footer={
           <div className="grid grid-cols-2 gap-2.5 sm:flex sm:items-center sm:justify-end">
@@ -1001,7 +1003,7 @@ function CategoryForm({
   onSubmit,
 }: CategoryFormProps) {
   return (
-    <form id={formId} onSubmit={(e) => void onSubmit(e)} className="space-y-4">
+    <form id={formId} onSubmit={(e) => void onSubmit(e)} className="space-y-3.5 sm:space-y-4">
       {formError ? (
         <div className="rounded-xl border border-red-500/30 bg-red-500/10 px-3.5 py-2.5 text-xs text-red-200">
           {formError}
@@ -1018,25 +1020,25 @@ function CategoryForm({
           value={formName}
           onChange={(e) => setFormName(e.target.value)}
           placeholder="Contoh: Kas Bulanan / Iuran Liburan"
-          className="w-full min-h-[46px] rounded-xl border border-[#232E25] bg-[#0D110E] px-3 text-base sm:text-sm text-[#F4F7F4] placeholder-[#5B685E] outline-none focus:border-[#7CFC00]"
+          className="block w-full min-w-0 max-w-full min-h-[46px] rounded-xl border border-[#232E25] bg-[#0D110E] px-3 text-base sm:text-sm text-[#F4F7F4] placeholder-[#5B685E] outline-none focus:border-[#7CFC00]"
         />
       </div>
 
       <div className="space-y-1.5">
         <label className="block text-xs font-medium text-[#CBD4CD]">
-          Deskripsi (opsional)
+          Deskripsi <span className="font-normal text-[#8C9B8F]">(opsional)</span>
         </label>
         <textarea
           rows={2}
           value={formDesc}
           onChange={(e) => setFormDesc(e.target.value)}
           placeholder="Keterangan singkat tujuan iuran..."
-          className="w-full rounded-xl border border-[#232E25] bg-[#0D110E] px-3 py-2.5 text-base sm:text-sm text-[#F4F7F4] placeholder-[#5B685E] outline-none focus:border-[#7CFC00]"
+          className="block w-full min-w-0 max-w-full rounded-xl border border-[#232E25] bg-[#0D110E] px-3 py-2.5 text-base sm:text-sm text-[#F4F7F4] placeholder-[#5B685E] outline-none focus:border-[#7CFC00] resize-none"
         />
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-        <div className="space-y-1.5">
+        <div className="min-w-0 space-y-1.5">
           <label className="block text-xs font-medium text-[#CBD4CD]">
             Tanggal Mulai
           </label>
@@ -1045,18 +1047,18 @@ function CategoryForm({
             required
             value={formStart}
             onChange={(e) => setFormStart(e.target.value)}
-            className="w-full min-h-[46px] rounded-xl border border-[#232E25] bg-[#0D110E] px-3 font-mono text-base sm:text-sm text-[#F4F7F4] outline-none focus:border-[#7CFC00]"
+            className="block w-full min-w-0 max-w-full min-h-[46px] rounded-xl border border-[#232E25] bg-[#0D110E] px-3 font-mono text-base sm:text-sm text-[#F4F7F4] outline-none focus:border-[#7CFC00]"
           />
         </div>
-        <div className="space-y-1.5">
+        <div className="min-w-0 space-y-1.5">
           <label className="block text-xs font-medium text-[#CBD4CD]">
-            Tanggal Selesai (opsional)
+            Tanggal Selesai <span className="font-normal text-[#8C9B8F]">(opsional)</span>
           </label>
           <input
             type="date"
             value={formEnd}
             onChange={(e) => setFormEnd(e.target.value)}
-            className="w-full min-h-[46px] rounded-xl border border-[#232E25] bg-[#0D110E] px-3 font-mono text-base sm:text-sm text-[#F4F7F4] outline-none focus:border-[#7CFC00]"
+            className="block w-full min-w-0 max-w-full min-h-[46px] rounded-xl border border-[#232E25] bg-[#0D110E] px-3 font-mono text-base sm:text-sm text-[#F4F7F4] outline-none focus:border-[#7CFC00]"
           />
         </div>
       </div>
@@ -1068,7 +1070,7 @@ function CategoryForm({
         <select
           value={formStatus}
           onChange={(e) => setFormStatus(e.target.value as CategoryStatus)}
-          className="w-full min-h-[46px] rounded-xl border border-[#232E25] bg-[#0D110E] px-3 text-base sm:text-sm text-[#F4F7F4] outline-none focus:border-[#7CFC00]"
+          className="block w-full min-w-0 max-w-full min-h-[46px] rounded-xl border border-[#232E25] bg-[#0D110E] px-3 text-base sm:text-sm text-[#F4F7F4] outline-none focus:border-[#7CFC00]"
         >
           <option value="active">Aktif</option>
           <option value="inactive">Tidak Aktif</option>

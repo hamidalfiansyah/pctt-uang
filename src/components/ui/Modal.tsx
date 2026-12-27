@@ -1,4 +1,5 @@
 import React, { useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { X } from 'lucide-react';
 
 interface ModalProps {
@@ -25,20 +26,23 @@ export function Modal({
     const handleKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
     };
-    const prevOverflow = document.body.style.overflow;
+    const prevBodyOverflow = document.body.style.overflow;
+    const prevHtmlOverflow = document.documentElement.style.overflow;
     document.body.style.overflow = 'hidden';
+    document.documentElement.style.overflow = 'hidden';
     window.addEventListener('keydown', handleKey);
     return () => {
-      document.body.style.overflow = prevOverflow;
+      document.body.style.overflow = prevBodyOverflow;
+      document.documentElement.style.overflow = prevHtmlOverflow;
       window.removeEventListener('keydown', handleKey);
     };
   }, [open, onClose]);
 
-  if (!open) return null;
+  if (!open || typeof document === 'undefined') return null;
 
-  return (
+  return createPortal(
     <div
-      className="fixed inset-0 z-50 flex items-end justify-center sm:items-center sm:p-4"
+      className="fixed inset-0 z-50 flex items-end justify-center pt-[calc(env(safe-area-inset-top,0px)+1.5rem)] sm:items-center sm:p-4"
       role="dialog"
       aria-modal="true"
       aria-label={title}
@@ -48,14 +52,14 @@ export function Modal({
         onClick={onClose}
       />
       <div
-        className={`relative z-10 flex w-full ${maxWidthClass} max-h-[90dvh] flex-col overflow-hidden rounded-t-3xl sm:rounded-2xl border-t sm:border border-[#232E25] bg-[#111612] text-[#F4F7F4] animate-sheet-up sm:animate-fade-up`}
+        className={`relative z-10 flex w-full ${maxWidthClass} max-h-full sm:max-h-[90dvh] flex-col overflow-hidden rounded-t-3xl sm:rounded-2xl border-t sm:border border-[#232E25] bg-[#111612] text-[#F4F7F4] shadow-2xl animate-sheet-up sm:animate-fade-up`}
       >
         {/* Pinned Header + mobile grab handle */}
         <div className="shrink-0 border-b border-[#232E25] bg-[#111612]">
-          <div className="sm:hidden flex justify-center pt-2.5 pb-0.5">
+          <div className="sm:hidden flex justify-center pt-2.5 pb-1">
             <div className="h-1 w-10 rounded-full bg-[#2F3E32]" />
           </div>
-          <div className="flex items-center justify-between gap-3 px-4 py-3 sm:px-5 sm:py-4">
+          <div className="flex items-center justify-between gap-3 px-4 pt-2 pb-3 sm:px-5 sm:py-4">
             <div className="min-w-0">
               <h2 className="font-display text-base font-semibold tracking-tight text-[#F4F7F4] truncate">
                 {title}
@@ -75,9 +79,9 @@ export function Modal({
           </div>
         </div>
 
-        {/* Scrollable body */}
+        {/* Scrollable body (min-h-0 keeps header & footer pinned on mobile browsers) */}
         <div
-          className={`flex-1 overflow-y-auto overscroll-contain p-4 sm:p-5 ${
+          className={`flex-1 min-h-0 overflow-y-auto overscroll-contain touch-pan-y p-4 sm:p-5 ${
             footer ? '' : 'pb-[calc(1.25rem+env(safe-area-inset-bottom,0px))] sm:pb-5'
           }`}
         >
@@ -91,6 +95,7 @@ export function Modal({
           </div>
         ) : null}
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }
