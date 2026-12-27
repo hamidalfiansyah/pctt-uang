@@ -225,7 +225,7 @@ export function PeopleView({
             <button
               type="button"
               onClick={() => onSelectPerson(null)}
-              className="inline-flex min-h-[44px] sm:min-h-[40px] items-center gap-2 rounded-xl sm:rounded-lg border border-[#232E25] bg-[#111612] px-3.5 text-sm font-medium text-[#CBD4CD] active:bg-[#1B241D] hover:bg-[#1B241D] hover:text-[#F4F7F4]"
+              className="inline-flex min-h-[44px] sm:min-h-[40px] items-center gap-2 rounded-xl sm:rounded-lg border border-[#E4E4E7] bg-white px-3.5 text-sm font-medium text-[#27272A] active:bg-[#EAEAEF] hover:bg-[#EAEAEF] hover:text-[#0A0A0B]"
             >
               <ArrowLeft className="h-4 w-4" />
               <span>Kembali</span>
@@ -237,7 +237,7 @@ export function PeopleView({
                   type="button"
                   onClick={() => openEditModal(detail.person)}
                   aria-label="Edit peserta"
-                  className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#232E25] bg-[#111612] text-[#CBD4CD] active:bg-[#1B241D]"
+                  className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#E4E4E7] bg-white text-[#27272A] active:bg-[#EAEAEF]"
                 >
                   <Pencil className="h-4 w-4" />
                 </button>
@@ -247,7 +247,7 @@ export function PeopleView({
                     setPersonToDelete({ id: detail.person.id, name: detail.person.name })
                   }
                   aria-label="Hapus peserta"
-                  className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#232E25] bg-[#111612] text-red-400 active:bg-red-500/10"
+                  className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#E4E4E7] bg-white text-red-600 active:bg-red-50"
                 >
                   <Trash2 className="h-4 w-4" />
                 </button>
@@ -268,7 +268,7 @@ export function PeopleView({
                     availableOptions: availableCategories,
                   })
                 }
-                className="flex flex-1 sm:flex-none min-h-[44px] sm:min-h-[40px] items-center justify-center gap-1.5 rounded-xl sm:rounded-lg bg-[#7CFC00] px-4 text-sm font-semibold text-[#090C0A] active:bg-[#6EE000] hover:bg-[#6EE000] whitespace-nowrap"
+                className="flex flex-1 sm:flex-none min-h-[44px] sm:min-h-[40px] items-center justify-center gap-1.5 rounded-xl sm:rounded-lg bg-[#0A0A0B] px-4 text-sm font-semibold text-white active:bg-[#27272A] hover:bg-[#27272A] whitespace-nowrap"
               >
                 <Plus className="h-4 w-4" />
                 <span>Ikutkan Kategori</span>
@@ -277,7 +277,7 @@ export function PeopleView({
                 type="button"
                 onClick={() => openEditModal(detail.person)}
                 aria-label="Edit peserta"
-                className="hidden sm:flex h-10 w-10 items-center justify-center rounded-lg border border-[#232E25] bg-[#111612] text-[#CBD4CD] hover:bg-[#1B241D] hover:text-[#F4F7F4]"
+                className="hidden sm:flex h-10 w-10 items-center justify-center rounded-lg border border-[#E4E4E7] bg-white text-[#27272A] hover:bg-[#EAEAEF] hover:text-[#0A0A0B]"
               >
                 <Pencil className="h-4 w-4" />
               </button>
@@ -287,7 +287,7 @@ export function PeopleView({
                   setPersonToDelete({ id: detail.person.id, name: detail.person.name })
                 }
                 aria-label="Hapus peserta"
-                className="hidden sm:flex h-10 w-10 items-center justify-center rounded-lg border border-[#232E25] bg-[#111612] text-red-400 hover:bg-red-500/10"
+                className="hidden sm:flex h-10 w-10 items-center justify-center rounded-lg border border-[#E4E4E7] bg-white text-red-600 hover:bg-red-50"
               >
                 <Trash2 className="h-4 w-4" />
               </button>
@@ -296,16 +296,16 @@ export function PeopleView({
         </div>
 
         {loadingDetail && !detail ? (
-          <div className="h-64 rounded-xl border border-[#232E25] bg-[#111612] animate-pulse" />
+          <div className="h-64 rounded-xl border border-[#E4E4E7] bg-white animate-pulse" />
         ) : detail ? (
           <>
-            <div className="rounded-2xl sm:rounded-xl border border-[#232E25] bg-[#111612] p-4 sm:p-5 md:p-6">
+            <div className="rounded-2xl sm:rounded-xl border border-[#E4E4E7] bg-white p-4 sm:p-5 md:p-6">
               <div className="flex flex-col md:flex-row md:items-start justify-between gap-3">
                 <div className="min-w-0">
-                  <h2 className="font-display text-lg sm:text-xl font-bold text-[#F4F7F4]">
+                  <h2 className="font-display text-lg sm:text-xl font-bold text-[#0A0A0B]">
                     {detail.person.name}
                   </h2>
-                  <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[#9AA89D]">
+                  <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[#52525B]">
                     {detail.person.phone ? (
                       <span className="inline-flex items-center gap-1 font-mono">
                         <Phone className="h-3 w-3" />
@@ -325,29 +325,29 @@ export function PeopleView({
                   </div>
                 </div>
                 <div className="text-left md:text-right shrink-0">
-                  <div className="text-[11px] sm:text-xs text-[#8C9B8F]">Status Keseluruhan</div>
+                  <div className="text-[11px] sm:text-xs text-[#63636B]">Status Keseluruhan</div>
                   <div className={`mt-0.5 text-sm font-semibold ${getStatusTextClass(detail.totals.status)}`}>
                     {getStatusLabel(detail.totals.status)} · {detail.totals.progress}%
                   </div>
                 </div>
               </div>
 
-              <div className="mt-4 grid grid-cols-3 gap-2 sm:gap-4 border-t border-[#232E25] pt-4">
+              <div className="mt-4 grid grid-cols-3 gap-2 sm:gap-4 border-t border-[#E4E4E7] pt-4">
                 <div className="min-w-0">
-                  <div className="text-[11px] sm:text-xs text-[#8C9B8F]">Target</div>
-                  <div className="mt-0.5 font-mono tabular-nums text-xs sm:text-lg font-semibold text-[#F4F7F4] truncate">
+                  <div className="text-[11px] sm:text-xs text-[#63636B]">Target</div>
+                  <div className="mt-0.5 font-mono tabular-nums text-xs sm:text-lg font-semibold text-[#0A0A0B] truncate">
                     {formatRupiah(detail.totals.totalTarget)}
                   </div>
                 </div>
                 <div className="min-w-0">
-                  <div className="text-[11px] sm:text-xs text-[#8C9B8F]">Dibayar</div>
-                  <div className="mt-0.5 font-mono tabular-nums text-xs sm:text-lg font-semibold text-[#7CFC00] truncate">
+                  <div className="text-[11px] sm:text-xs text-[#63636B]">Dibayar</div>
+                  <div className="mt-0.5 font-mono tabular-nums text-xs sm:text-lg font-semibold text-emerald-700 truncate">
                     {formatRupiah(detail.totals.totalPaid)}
                   </div>
                 </div>
                 <div className="min-w-0">
-                  <div className="text-[11px] sm:text-xs text-[#8C9B8F]">Sisa</div>
-                  <div className="mt-0.5 font-mono tabular-nums text-xs sm:text-lg font-semibold text-amber-400 truncate">
+                  <div className="text-[11px] sm:text-xs text-[#63636B]">Sisa</div>
+                  <div className="mt-0.5 font-mono tabular-nums text-xs sm:text-lg font-semibold text-amber-700 truncate">
                     {formatRupiah(detail.totals.remaining)}
                   </div>
                 </div>
@@ -363,14 +363,14 @@ export function PeopleView({
             </div>
 
             <div className="space-y-3">
-              <h3 className="font-display text-sm font-semibold text-[#F4F7F4]">
-                Rincian per Kategori Iuran
+              <h3 className="font-display text-sm font-semibold text-[#0A0A0B]">
+                Rincian per Kategori
               </h3>
 
               {detail.categories.length === 0 ? (
-                <div className="rounded-xl border border-[#232E25] bg-[#111612] p-8 text-center">
-                  <p className="text-sm text-[#9AA89D]">
-                    Peserta ini belum terdaftar pada kategori iuran mana pun.
+                <div className="rounded-xl border border-[#E4E4E7] bg-white p-8 text-center">
+                  <p className="text-sm text-[#52525B]">
+                    Peserta ini belum terdaftar pada kategori mana pun.
                   </p>
                   <button
                     type="button"
@@ -383,7 +383,7 @@ export function PeopleView({
                         availableOptions: availableCategories,
                       })
                     }
-                    className="mt-4 inline-flex min-h-[42px] items-center gap-1.5 rounded-lg bg-[#7CFC00] px-4 text-sm font-semibold text-[#090C0A] hover:bg-[#6EE000]"
+                    className="mt-4 inline-flex min-h-[42px] items-center gap-1.5 rounded-lg bg-[#0A0A0B] px-4 text-sm font-semibold text-white hover:bg-[#27272A]"
                   >
                     <Plus className="h-4 w-4" />
                     <span>Ikutkan ke Kategori</span>
@@ -395,7 +395,7 @@ export function PeopleView({
                   return (
                     <div
                       key={cat.categoryId}
-                      className="rounded-2xl sm:rounded-xl border border-[#232E25] bg-[#111612] overflow-hidden"
+                      className="rounded-2xl sm:rounded-xl border border-[#E4E4E7] bg-white overflow-hidden"
                     >
                       <div className="p-4 sm:p-5">
                         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -407,22 +407,22 @@ export function PeopleView({
                               }
                               className="flex w-full min-h-[36px] items-center justify-between sm:justify-start gap-2 text-left"
                             >
-                              <span className="font-display text-base font-semibold text-[#F4F7F4] truncate">
+                              <span className="font-display text-base font-semibold text-[#0A0A0B] truncate">
                                 {cat.categoryName}
                               </span>
                               {isExpanded ? (
-                                <ChevronUp className="h-4.5 w-4.5 shrink-0 text-[#8C9B8F]" />
+                                <ChevronUp className="h-4.5 w-4.5 shrink-0 text-[#63636B]" />
                               ) : (
-                                <ChevronDown className="h-4.5 w-4.5 shrink-0 text-[#8C9B8F]" />
+                                <ChevronDown className="h-4.5 w-4.5 shrink-0 text-[#63636B]" />
                               )}
                             </button>
-                            <div className="mt-0.5 text-xs leading-relaxed text-[#8C9B8F]">
+                            <div className="mt-0.5 text-xs leading-relaxed text-[#63636B]">
                               Target {formatRupiah(cat.targetAmount)} · Dibayar{' '}
-                              <span className="text-[#CBD4CD] font-mono tabular-nums">
+                              <span className="text-[#27272A] font-mono tabular-nums">
                                 {formatRupiah(cat.totalPaid)}
                               </span>{' '}
                               · Sisa{' '}
-                              <span className="text-amber-400 font-mono tabular-nums">
+                              <span className="text-amber-700 font-mono tabular-nums">
                                 {formatRupiah(cat.remaining)}
                               </span>
                               {cat.overpayment > 0
@@ -445,7 +445,7 @@ export function PeopleView({
                                   currentTarget: cat.targetAmount,
                                 })
                               }
-                              className="min-h-[44px] sm:min-h-[38px] rounded-xl sm:rounded-lg border border-[#232E25] px-3 text-xs font-medium text-[#CBD4CD] active:bg-[#1B241D] hover:bg-[#1B241D] hover:text-[#F4F7F4] whitespace-nowrap"
+                              className="min-h-[44px] sm:min-h-[38px] rounded-xl sm:rounded-lg border border-[#E4E4E7] px-3 text-xs font-medium text-[#27272A] active:bg-[#EAEAEF] hover:bg-[#EAEAEF] hover:text-[#0A0A0B] whitespace-nowrap"
                             >
                               Ubah Target
                             </button>
@@ -462,7 +462,7 @@ export function PeopleView({
                                   currentPaid: cat.totalPaid,
                                 })
                               }
-                              className="min-h-[44px] sm:min-h-[38px] rounded-xl sm:rounded-lg bg-[#7CFC00] px-3.5 text-xs font-semibold text-[#090C0A] active:bg-[#6EE000] hover:bg-[#6EE000] whitespace-nowrap"
+                              className="min-h-[44px] sm:min-h-[38px] rounded-xl sm:rounded-lg bg-[#0A0A0B] px-3.5 text-xs font-semibold text-white active:bg-[#27272A] hover:bg-[#27272A] whitespace-nowrap"
                             >
                               Catat Bayar
                             </button>
@@ -475,32 +475,32 @@ export function PeopleView({
                       </div>
 
                       {isExpanded ? (
-                        <div className="border-t border-[#232E25] bg-[#0D110E] p-4 sm:p-5 space-y-5">
+                        <div className="border-t border-[#E4E4E7] bg-[#F7F7F8] p-4 sm:p-5 space-y-5">
                           <div>
-                            <h4 className="mb-2 text-xs font-semibold text-[#CBD4CD]">
+                            <h4 className="mb-2 text-xs font-semibold text-[#27272A]">
                               Riwayat Cicilan ({cat.payments.length})
                             </h4>
                             {cat.payments.length === 0 ? (
-                              <p className="text-xs text-[#8C9B8F]">
+                              <p className="text-xs text-[#63636B]">
                                 Belum ada pembayaran tercatat di kategori ini.
                               </p>
                             ) : (
-                              <div className="divide-y divide-[#232E25]">
+                              <div className="divide-y divide-[#E4E4E7]">
                                 {cat.payments.map((pay) => (
                                   <div
                                     key={pay.id}
                                     className="flex items-center justify-between gap-2 py-2.5 text-xs"
                                   >
                                     <div className="min-w-0">
-                                      <div className="font-mono tabular-nums text-sm sm:text-xs font-semibold text-[#7CFC00]">
+                                      <div className="font-mono tabular-nums text-sm sm:text-xs font-semibold text-emerald-700">
                                         {formatRupiah(pay.amount)}
                                         {pay.isOverpayment ? (
-                                          <span className="ml-2 font-sans text-[11px] font-normal text-amber-400">
+                                          <span className="ml-2 font-sans text-[11px] font-normal text-amber-700">
                                             (Lebih bayar)
                                           </span>
                                         ) : null}
                                       </div>
-                                      <div className="mt-0.5 text-[#8C9B8F]">
+                                      <div className="mt-0.5 text-[#63636B]">
                                         {formatDateID(pay.paymentDate)} · {pay.paymentMethod}
                                         {pay.description ? ` · ${pay.description}` : ''}
                                       </div>
@@ -515,7 +515,7 @@ export function PeopleView({
                                           })
                                         }
                                         aria-label="Edit transaksi"
-                                        className="flex h-10 w-10 sm:h-8 sm:w-8 items-center justify-center rounded-lg sm:rounded-md text-[#9AA89D] active:bg-[#1B241D] hover:bg-[#1B241D] hover:text-[#F4F7F4]"
+                                        className="flex h-10 w-10 sm:h-8 sm:w-8 items-center justify-center rounded-lg sm:rounded-md text-[#52525B] active:bg-[#EAEAEF] hover:bg-[#EAEAEF] hover:text-[#0A0A0B]"
                                       >
                                         <Pencil className="h-4 w-4 sm:h-3.5 sm:w-3.5" />
                                       </button>
@@ -523,7 +523,7 @@ export function PeopleView({
                                         type="button"
                                         onClick={() => setPaymentToDelete(pay)}
                                         aria-label="Hapus transaksi"
-                                        className="flex h-10 w-10 sm:h-8 sm:w-8 items-center justify-center rounded-lg sm:rounded-md text-red-400 active:bg-red-500/10 hover:bg-red-500/10"
+                                        className="flex h-10 w-10 sm:h-8 sm:w-8 items-center justify-center rounded-lg sm:rounded-md text-red-600 active:bg-red-50 hover:bg-red-50"
                                       >
                                         <Trash2 className="h-4 w-4 sm:h-3.5 sm:w-3.5" />
                                       </button>
@@ -535,30 +535,30 @@ export function PeopleView({
                           </div>
 
                           {cat.targetHistory.length > 0 ? (
-                            <div className="border-t border-[#232E25] pt-4">
-                              <h4 className="mb-2 flex items-center gap-1.5 text-xs font-semibold text-[#CBD4CD]">
-                                <History className="h-3.5 w-3.5 text-[#8C9B8F]" />
+                            <div className="border-t border-[#E4E4E7] pt-4">
+                              <h4 className="mb-2 flex items-center gap-1.5 text-xs font-semibold text-[#27272A]">
+                                <History className="h-3.5 w-3.5 text-[#63636B]" />
                                 <span>Riwayat Perubahan Target</span>
                               </h4>
-                              <div className="divide-y divide-[#232E25]">
+                              <div className="divide-y divide-[#E4E4E7]">
                                 {cat.targetHistory.map((h) => (
                                   <div
                                     key={h.id}
                                     className="flex flex-wrap items-baseline justify-between gap-2 py-2 text-xs"
                                   >
                                     <div>
-                                      <span className="font-mono tabular-nums text-[#F4F7F4]">
+                                      <span className="font-mono tabular-nums text-[#0A0A0B]">
                                         {h.oldTarget === 0
                                           ? `Target awal ${formatRupiah(h.newTarget)}`
                                           : `${formatRupiah(h.oldTarget)} → ${formatRupiah(h.newTarget)}`}
                                       </span>
                                       {h.changeNote ? (
-                                        <span className="ml-2 text-[#9AA89D]">
+                                        <span className="ml-2 text-[#52525B]">
                                           · {h.changeNote}
                                         </span>
                                       ) : null}
                                     </div>
-                                    <span className="text-[11px] text-[#8C9B8F]">
+                                    <span className="text-[11px] text-[#63636B]">
                                       {formatDateTimeID(h.changedAt)}
                                     </span>
                                   </div>
@@ -587,7 +587,7 @@ export function PeopleView({
               <button
                 type="button"
                 onClick={() => setPersonModalOpen(false)}
-                className="min-h-[46px] sm:min-h-[42px] rounded-xl sm:rounded-lg border border-[#232E25] px-4 text-sm font-medium text-[#CBD4CD] active:bg-[#1B241D] hover:bg-[#1B241D]"
+                className="min-h-[46px] sm:min-h-[42px] rounded-xl sm:rounded-lg border border-[#E4E4E7] px-4 text-sm font-medium text-[#27272A] active:bg-[#EAEAEF] hover:bg-[#EAEAEF]"
               >
                 Batal
               </button>
@@ -595,7 +595,7 @@ export function PeopleView({
                 type="submit"
                 form="person-detail-form"
                 disabled={savingPerson}
-                className="min-h-[46px] sm:min-h-[42px] rounded-xl sm:rounded-lg bg-[#7CFC00] px-5 text-sm font-semibold text-[#090C0A] active:bg-[#6EE000] hover:bg-[#6EE000] disabled:opacity-50"
+                className="min-h-[46px] sm:min-h-[42px] rounded-xl sm:rounded-lg bg-[#0A0A0B] px-5 text-sm font-semibold text-white active:bg-[#27272A] hover:bg-[#27272A] disabled:opacity-50"
               >
                 {savingPerson ? 'Menyimpan...' : 'Simpan'}
               </button>
@@ -604,39 +604,39 @@ export function PeopleView({
         >
           <form id="person-detail-form" onSubmit={(e) => void handleSavePerson(e)} className="space-y-4">
             {personFormError ? (
-              <div className="rounded-xl border border-red-500/30 bg-red-500/10 px-3.5 py-2.5 text-xs text-red-200">
+              <div className="rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs text-red-700">
                 {personFormError}
               </div>
             ) : null}
             <div className="space-y-1.5">
-              <label className="block text-xs font-medium text-[#CBD4CD]">Nama Peserta</label>
+              <label className="block text-xs font-medium text-[#27272A]">Nama Peserta</label>
               <input
                 type="text"
                 required
                 value={formName}
                 onChange={(e) => setFormName(e.target.value)}
                 placeholder="Contoh: Andi Saputra"
-                className="w-full min-h-[46px] rounded-xl border border-[#232E25] bg-[#0D110E] px-3 text-base sm:text-sm text-[#F4F7F4] placeholder-[#5B685E] outline-none focus:border-[#7CFC00]"
+                className="w-full min-h-[46px] rounded-xl border border-[#E4E4E7] bg-[#F7F7F8] px-3 text-base sm:text-sm text-[#0A0A0B] placeholder-[#8E8E93] outline-none focus:border-[#0A0A0B]"
               />
             </div>
             <div className="space-y-1.5">
-              <label className="block text-xs font-medium text-[#CBD4CD]">Nomor HP (opsional)</label>
+              <label className="block text-xs font-medium text-[#27272A]">Nomor HP (opsional)</label>
               <input
                 type="tel"
                 value={formPhone}
                 onChange={(e) => setFormPhone(e.target.value)}
                 placeholder="0812..."
-                className="w-full min-h-[46px] rounded-xl border border-[#232E25] bg-[#0D110E] px-3 font-mono text-base sm:text-sm text-[#F4F7F4] placeholder-[#5B685E] outline-none focus:border-[#7CFC00]"
+                className="w-full min-h-[46px] rounded-xl border border-[#E4E4E7] bg-[#F7F7F8] px-3 font-mono text-base sm:text-sm text-[#0A0A0B] placeholder-[#8E8E93] outline-none focus:border-[#0A0A0B]"
               />
             </div>
             <div className="space-y-1.5">
-              <label className="block text-xs font-medium text-[#CBD4CD]">Catatan (opsional)</label>
+              <label className="block text-xs font-medium text-[#27272A]">Catatan (opsional)</label>
               <textarea
                 rows={3}
                 value={formNotes}
                 onChange={(e) => setFormNotes(e.target.value)}
                 placeholder="Catatan tambahan peserta..."
-                className="w-full rounded-xl border border-[#232E25] bg-[#0D110E] px-3 py-2.5 text-base sm:text-sm text-[#F4F7F4] placeholder-[#5B685E] outline-none focus:border-[#7CFC00]"
+                className="w-full rounded-xl border border-[#E4E4E7] bg-[#F7F7F8] px-3 py-2.5 text-base sm:text-sm text-[#0A0A0B] placeholder-[#8E8E93] outline-none focus:border-[#0A0A0B]"
               />
             </div>
           </form>
@@ -672,20 +672,20 @@ export function PeopleView({
     <div className="space-y-5 animate-fade-up">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3">
         <div className="relative flex-1 sm:max-w-sm">
-          <Search className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#8C9B8F]" />
+          <Search className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#63636B]" />
           <input
             type="search"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Cari nama atau nomor HP..."
-            className="w-full min-h-[44px] sm:min-h-[42px] rounded-xl sm:rounded-lg border border-[#232E25] bg-[#111612] pl-10 pr-3 text-base sm:text-sm text-[#F4F7F4] placeholder-[#6F7E72] outline-none focus:border-[#7CFC00]"
+            className="w-full min-h-[44px] sm:min-h-[42px] rounded-xl sm:rounded-lg border border-[#E4E4E7] bg-white pl-10 pr-3 text-base sm:text-sm text-[#0A0A0B] placeholder-[#71717A] outline-none focus:border-[#0A0A0B]"
           />
         </div>
 
         <button
           type="button"
           onClick={openCreateModal}
-          className="flex min-h-[46px] sm:min-h-[42px] items-center justify-center gap-2 rounded-xl sm:rounded-lg bg-[#7CFC00] px-4 text-sm font-semibold text-[#090C0A] active:bg-[#6EE000] hover:bg-[#6EE000] whitespace-nowrap"
+          className="flex min-h-[46px] sm:min-h-[42px] items-center justify-center gap-2 rounded-xl sm:rounded-lg bg-[#0A0A0B] px-4 text-sm font-semibold text-white active:bg-[#27272A] hover:bg-[#27272A] whitespace-nowrap"
         >
           <Plus className="h-4 w-4" />
           <span>Tambah Peserta</span>
@@ -697,27 +697,27 @@ export function PeopleView({
           {Array.from({ length: 4 }).map((_, i) => (
             <div
               key={i}
-              className="h-16 rounded-xl border border-[#232E25] bg-[#111612] animate-pulse"
+              className="h-16 rounded-xl border border-[#E4E4E7] bg-white animate-pulse"
             />
           ))}
         </div>
       ) : filteredPeople.length === 0 ? (
-        <div className="rounded-xl border border-[#232E25] bg-[#111612] p-10 text-center">
-          <p className="text-sm font-medium text-[#F4F7F4]">
+        <div className="rounded-xl border border-[#E4E4E7] bg-white p-10 text-center">
+          <p className="text-sm font-medium text-[#0A0A0B]">
             {search.trim()
               ? 'Peserta tidak ditemukan.'
               : 'Belum ada data peserta.'}
           </p>
-          <p className="mt-1 text-xs text-[#8C9B8F]">
+          <p className="mt-1 text-xs text-[#63636B]">
             {search.trim()
               ? 'Coba kata kunci pencarian lain.'
-              : 'Tambahkan peserta agar dapat dimasukkan ke berbagai kategori iuran.'}
+              : 'Tambahkan peserta agar dapat dimasukkan ke berbagai kategori.'}
           </p>
           {!search.trim() ? (
             <button
               type="button"
               onClick={openCreateModal}
-              className="mt-5 inline-flex min-h-[42px] items-center gap-2 rounded-lg bg-[#7CFC00] px-4 text-sm font-semibold text-[#090C0A] hover:bg-[#6EE000]"
+              className="mt-5 inline-flex min-h-[42px] items-center gap-2 rounded-lg bg-[#0A0A0B] px-4 text-sm font-semibold text-white hover:bg-[#27272A]"
             >
               <Plus className="h-4 w-4" />
               <span>Tambah Peserta Pertama</span>
@@ -727,10 +727,10 @@ export function PeopleView({
       ) : (
         <>
           {/* Desktop table */}
-          <div className="hidden md:block rounded-xl border border-[#232E25] bg-[#111612] overflow-hidden">
+          <div className="hidden md:block rounded-xl border border-[#E4E4E7] bg-white overflow-hidden">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="border-b border-[#232E25] text-xs font-medium text-[#8C9B8F]">
+                <tr className="border-b border-[#E4E4E7] text-xs font-medium text-[#63636B]">
                   <th className="py-3.5 px-5">Nama Peserta</th>
                   <th className="py-3.5 px-4">Kategori</th>
                   <th className="py-3.5 px-4 text-right">Total Target</th>
@@ -740,34 +740,34 @@ export function PeopleView({
                   <th className="py-3.5 px-5 text-right">Aksi</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#232E25] text-sm">
+              <tbody className="divide-y divide-[#E4E4E7] text-sm">
                 {filteredPeople.map((person) => (
                   <tr
                     key={person.id}
-                    className="transition-colors hover:bg-[#161D17]"
+                    className="transition-colors hover:bg-[#F4F4F5]"
                   >
                     <td className="py-3.5 px-5">
                       <button
                         type="button"
                         onClick={() => onSelectPerson(person.id)}
-                        className="font-medium text-[#F4F7F4] hover:text-[#7CFC00] transition-colors text-left"
+                        className="font-medium text-[#0A0A0B] hover:text-[#0A0A0B] transition-colors text-left"
                       >
                         {person.name}
                       </button>
-                      <div className="mt-0.5 text-xs text-[#8C9B8F]">
+                      <div className="mt-0.5 text-xs text-[#63636B]">
                         {person.phone || 'Tanpa No. HP'}
                       </div>
                     </td>
-                    <td className="py-3.5 px-4 font-mono tabular-nums text-xs text-[#CBD4CD]">
+                    <td className="py-3.5 px-4 font-mono tabular-nums text-xs text-[#27272A]">
                       {person.categoryCount}
                     </td>
-                    <td className="py-3.5 px-4 text-right font-mono tabular-nums text-xs text-[#F4F7F4]">
+                    <td className="py-3.5 px-4 text-right font-mono tabular-nums text-xs text-[#0A0A0B]">
                       {formatRupiah(person.totalTarget)}
                     </td>
-                    <td className="py-3.5 px-4 text-right font-mono tabular-nums text-xs text-[#7CFC00]">
+                    <td className="py-3.5 px-4 text-right font-mono tabular-nums text-xs text-emerald-700">
                       {formatRupiah(person.totalPaid)}
                     </td>
-                    <td className="py-3.5 px-4 text-right font-mono tabular-nums text-xs text-amber-400">
+                    <td className="py-3.5 px-4 text-right font-mono tabular-nums text-xs text-amber-700">
                       {formatRupiah(person.remaining)}
                     </td>
                     <td className="py-3.5 px-4">
@@ -783,7 +783,7 @@ export function PeopleView({
                           type="button"
                           onClick={() => openEditModal(person)}
                           aria-label={`Edit ${person.name}`}
-                          className="flex h-8 w-8 items-center justify-center rounded-md text-[#9AA89D] hover:bg-[#1B241D] hover:text-[#F4F7F4]"
+                          className="flex h-8 w-8 items-center justify-center rounded-md text-[#52525B] hover:bg-[#EAEAEF] hover:text-[#0A0A0B]"
                         >
                           <Pencil className="h-3.5 w-3.5" />
                         </button>
@@ -793,7 +793,7 @@ export function PeopleView({
                             setPersonToDelete({ id: person.id, name: person.name })
                           }
                           aria-label={`Hapus ${person.name}`}
-                          className="flex h-8 w-8 items-center justify-center rounded-md text-red-400 hover:bg-red-500/10"
+                          className="flex h-8 w-8 items-center justify-center rounded-md text-red-600 hover:bg-red-50"
                         >
                           <Trash2 className="h-3.5 w-3.5" />
                         </button>
@@ -810,7 +810,7 @@ export function PeopleView({
             {filteredPeople.map((person) => (
               <div
                 key={person.id}
-                className="rounded-2xl border border-[#232E25] bg-[#111612] p-4 space-y-3"
+                className="rounded-2xl border border-[#E4E4E7] bg-white p-4 space-y-3"
               >
                 <div className="flex items-start justify-between gap-2">
                   <button
@@ -818,10 +818,10 @@ export function PeopleView({
                     onClick={() => onSelectPerson(person.id)}
                     className="min-w-0 min-h-[44px] flex-1 text-left"
                   >
-                    <div className="text-base font-semibold text-[#F4F7F4] truncate">
+                    <div className="text-base font-semibold text-[#0A0A0B] truncate">
                       {person.name}
                     </div>
-                    <div className="mt-0.5 text-xs text-[#8C9B8F] truncate">
+                    <div className="mt-0.5 text-xs text-[#63636B] truncate">
                       {person.categoryCount} kategori
                       {person.phone ? ` · ${person.phone}` : ''}
                     </div>
@@ -831,7 +831,7 @@ export function PeopleView({
                       type="button"
                       onClick={() => openEditModal(person)}
                       aria-label={`Edit ${person.name}`}
-                      className="flex h-11 w-11 items-center justify-center rounded-xl text-[#9AA89D] active:bg-[#1B241D]"
+                      className="flex h-11 w-11 items-center justify-center rounded-xl text-[#52525B] active:bg-[#EAEAEF]"
                     >
                       <Pencil className="h-4 w-4" />
                     </button>
@@ -841,29 +841,29 @@ export function PeopleView({
                         setPersonToDelete({ id: person.id, name: person.name })
                       }
                       aria-label={`Hapus ${person.name}`}
-                      className="flex h-11 w-11 items-center justify-center rounded-xl text-red-400 active:bg-red-500/10"
+                      className="flex h-11 w-11 items-center justify-center rounded-xl text-red-600 active:bg-red-50"
                     >
                       <Trash2 className="h-4 w-4" />
                     </button>
                   </div>
                 </div>
 
-                <div className="grid grid-cols-3 gap-1.5 border-t border-[#232E25] pt-2.5 text-xs">
+                <div className="grid grid-cols-3 gap-1.5 border-t border-[#E4E4E7] pt-2.5 text-xs">
                   <div className="min-w-0">
-                    <div className="text-[11px] text-[#8C9B8F]">Target</div>
-                    <div className="mt-0.5 font-mono tabular-nums text-[11px] font-medium text-[#F4F7F4] truncate">
+                    <div className="text-[11px] text-[#63636B]">Target</div>
+                    <div className="mt-0.5 font-mono tabular-nums text-[11px] font-medium text-[#0A0A0B] truncate">
                       {formatRupiah(person.totalTarget)}
                     </div>
                   </div>
                   <div className="min-w-0">
-                    <div className="text-[11px] text-[#8C9B8F]">Dibayar</div>
-                    <div className="mt-0.5 font-mono tabular-nums text-[11px] font-medium text-[#7CFC00] truncate">
+                    <div className="text-[11px] text-[#63636B]">Dibayar</div>
+                    <div className="mt-0.5 font-mono tabular-nums text-[11px] font-medium text-emerald-700 truncate">
                       {formatRupiah(person.totalPaid)}
                     </div>
                   </div>
                   <div className="min-w-0">
-                    <div className="text-[11px] text-[#8C9B8F]">Sisa</div>
-                    <div className="mt-0.5 font-mono tabular-nums text-[11px] font-medium text-amber-400 truncate">
+                    <div className="text-[11px] text-[#63636B]">Sisa</div>
+                    <div className="mt-0.5 font-mono tabular-nums text-[11px] font-medium text-amber-700 truncate">
                       {formatRupiah(person.remaining)}
                     </div>
                   </div>
@@ -893,7 +893,7 @@ export function PeopleView({
             <button
               type="button"
               onClick={() => setPersonModalOpen(false)}
-              className="min-h-[46px] sm:min-h-[42px] rounded-xl sm:rounded-lg border border-[#232E25] px-4 text-sm font-medium text-[#CBD4CD] active:bg-[#1B241D] hover:bg-[#1B241D]"
+              className="min-h-[46px] sm:min-h-[42px] rounded-xl sm:rounded-lg border border-[#E4E4E7] px-4 text-sm font-medium text-[#27272A] active:bg-[#EAEAEF] hover:bg-[#EAEAEF]"
             >
               Batal
             </button>
@@ -901,7 +901,7 @@ export function PeopleView({
               type="submit"
               form="person-list-form"
               disabled={savingPerson}
-              className="min-h-[46px] sm:min-h-[42px] rounded-xl sm:rounded-lg bg-[#7CFC00] px-5 text-sm font-semibold text-[#090C0A] active:bg-[#6EE000] hover:bg-[#6EE000] disabled:opacity-50"
+              className="min-h-[46px] sm:min-h-[42px] rounded-xl sm:rounded-lg bg-[#0A0A0B] px-5 text-sm font-semibold text-white active:bg-[#27272A] hover:bg-[#27272A] disabled:opacity-50"
             >
               {savingPerson ? 'Menyimpan...' : 'Simpan'}
             </button>
@@ -910,13 +910,13 @@ export function PeopleView({
       >
         <form id="person-list-form" onSubmit={(e) => void handleSavePerson(e)} className="space-y-4">
           {personFormError ? (
-            <div className="rounded-xl border border-red-500/30 bg-red-500/10 px-3.5 py-2.5 text-xs text-red-200">
+            <div className="rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs text-red-700">
               {personFormError}
             </div>
           ) : null}
 
           <div className="space-y-1.5">
-            <label className="block text-xs font-medium text-[#CBD4CD]">
+            <label className="block text-xs font-medium text-[#27272A]">
               Nama Peserta
             </label>
             <input
@@ -925,12 +925,12 @@ export function PeopleView({
               value={formName}
               onChange={(e) => setFormName(e.target.value)}
               placeholder="Contoh: Andi Saputra"
-              className="w-full min-h-[46px] rounded-xl border border-[#232E25] bg-[#0D110E] px-3 text-base sm:text-sm text-[#F4F7F4] placeholder-[#5B685E] outline-none focus:border-[#7CFC00]"
+              className="w-full min-h-[46px] rounded-xl border border-[#E4E4E7] bg-[#F7F7F8] px-3 text-base sm:text-sm text-[#0A0A0B] placeholder-[#8E8E93] outline-none focus:border-[#0A0A0B]"
             />
           </div>
 
           <div className="space-y-1.5">
-            <label className="block text-xs font-medium text-[#CBD4CD]">
+            <label className="block text-xs font-medium text-[#27272A]">
               Nomor HP (opsional)
             </label>
             <input
@@ -938,12 +938,12 @@ export function PeopleView({
               value={formPhone}
               onChange={(e) => setFormPhone(e.target.value)}
               placeholder="0812..."
-              className="w-full min-h-[46px] rounded-xl border border-[#232E25] bg-[#0D110E] px-3 font-mono text-base sm:text-sm text-[#F4F7F4] placeholder-[#5B685E] outline-none focus:border-[#7CFC00]"
+              className="w-full min-h-[46px] rounded-xl border border-[#E4E4E7] bg-[#F7F7F8] px-3 font-mono text-base sm:text-sm text-[#0A0A0B] placeholder-[#8E8E93] outline-none focus:border-[#0A0A0B]"
             />
           </div>
 
           <div className="space-y-1.5">
-            <label className="block text-xs font-medium text-[#CBD4CD]">
+            <label className="block text-xs font-medium text-[#27272A]">
               Catatan (opsional)
             </label>
             <textarea
@@ -951,7 +951,7 @@ export function PeopleView({
               value={formNotes}
               onChange={(e) => setFormNotes(e.target.value)}
               placeholder="Catatan tambahan peserta..."
-              className="w-full rounded-xl border border-[#232E25] bg-[#0D110E] px-3 py-2.5 text-base sm:text-sm text-[#F4F7F4] placeholder-[#5B685E] outline-none focus:border-[#7CFC00]"
+              className="w-full rounded-xl border border-[#E4E4E7] bg-[#F7F7F8] px-3 py-2.5 text-base sm:text-sm text-[#0A0A0B] placeholder-[#8E8E93] outline-none focus:border-[#0A0A0B]"
             />
           </div>
         </form>

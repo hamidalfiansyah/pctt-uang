@@ -23,7 +23,7 @@ export const admins = pgTable('admins', {
 // Single-row application settings (id = 1).
 export const appSettings = pgTable('app_settings', {
   id: integer('id').primaryKey(),
-  organizationName: text('organization_name').notNull().default('IURAN'),
+  organizationName: text('organization_name').notNull().default('Catatan Kas'),
   updatedAt: timestamp('updated_at').defaultNow().notNull(),
 });
 

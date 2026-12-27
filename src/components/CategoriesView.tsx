@@ -98,7 +98,7 @@ export function CategoriesView({
       setCategories(listCategories());
       setAllPeople(listPeople());
     } catch (err) {
-      onError(err instanceof Error ? err.message : 'Gagal memuat kategori iuran.');
+      onError(err instanceof Error ? err.message : 'Gagal memuat kategori.');
     } finally {
       setLoading(false);
     }
@@ -184,11 +184,11 @@ export function CategoriesView({
       if (editingCat) {
         updateCategory(editingCat.id, payload);
         setCatModalOpen(false);
-        onDataChanged('Kategori iuran berhasil diperbarui.');
+        onDataChanged('Kategori berhasil diperbarui.');
       } else {
         createCategory(payload);
         setCatModalOpen(false);
-        onDataChanged('Kategori iuran baru berhasil dibuat.');
+        onDataChanged('Kategori baru berhasil dibuat.');
       }
     } catch (err) {
       setCatFormError(err instanceof Error ? err.message : 'Gagal menyimpan kategori.');
@@ -205,7 +205,7 @@ export function CategoriesView({
       const deletedId = catToDelete.id;
       setCatToDelete(null);
       if (selectedCategoryId === deletedId) onSelectCategory(null);
-      onDataChanged('Kategori iuran berhasil dihapus.');
+      onDataChanged('Kategori berhasil dihapus.');
     } catch (err) {
       onError(err instanceof Error ? err.message : 'Gagal menghapus kategori.');
     } finally {
@@ -256,7 +256,7 @@ export function CategoriesView({
             <button
               type="button"
               onClick={() => onSelectCategory(null)}
-              className="inline-flex min-h-[44px] sm:min-h-[40px] items-center gap-2 rounded-xl sm:rounded-lg border border-[#232E25] bg-[#111612] px-3.5 text-sm font-medium text-[#CBD4CD] active:bg-[#1B241D] hover:bg-[#1B241D] hover:text-[#F4F7F4]"
+              className="inline-flex min-h-[44px] sm:min-h-[40px] items-center gap-2 rounded-xl sm:rounded-lg border border-[#E4E4E7] bg-white px-3.5 text-sm font-medium text-[#27272A] active:bg-[#EAEAEF] hover:bg-[#EAEAEF] hover:text-[#0A0A0B]"
             >
               <ArrowLeft className="h-4 w-4" />
               <span>Semua Kategori</span>
@@ -268,7 +268,7 @@ export function CategoriesView({
                   type="button"
                   onClick={() => openEditCat(detail.category)}
                   aria-label="Edit kategori"
-                  className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#232E25] bg-[#111612] text-[#CBD4CD] active:bg-[#1B241D]"
+                  className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#E4E4E7] bg-white text-[#27272A] active:bg-[#EAEAEF]"
                 >
                   <Pencil className="h-4 w-4" />
                 </button>
@@ -276,7 +276,7 @@ export function CategoriesView({
                   type="button"
                   onClick={() => setCatToDelete(detail.category)}
                   aria-label="Hapus kategori"
-                  className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#232E25] bg-[#111612] text-red-400 active:bg-red-500/10"
+                  className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#E4E4E7] bg-white text-red-600 active:bg-red-50"
                 >
                   <Trash2 className="h-4 w-4" />
                 </button>
@@ -297,7 +297,7 @@ export function CategoriesView({
                     availableOptions: availablePeople,
                   })
                 }
-                className="flex flex-1 sm:flex-none min-h-[44px] sm:min-h-[40px] items-center justify-center gap-1.5 rounded-xl sm:rounded-lg bg-[#7CFC00] px-4 text-sm font-semibold text-[#090C0A] active:bg-[#6EE000] hover:bg-[#6EE000] whitespace-nowrap"
+                className="flex flex-1 sm:flex-none min-h-[44px] sm:min-h-[40px] items-center justify-center gap-1.5 rounded-xl sm:rounded-lg bg-[#0A0A0B] px-4 text-sm font-semibold text-white active:bg-[#27272A] hover:bg-[#27272A] whitespace-nowrap"
               >
                 <UserPlus className="h-4 w-4" />
                 <span>Tambah Peserta</span>
@@ -306,7 +306,7 @@ export function CategoriesView({
                 type="button"
                 onClick={() => openEditCat(detail.category)}
                 aria-label="Edit kategori"
-                className="hidden sm:flex h-10 w-10 items-center justify-center rounded-lg border border-[#232E25] bg-[#111612] text-[#CBD4CD] hover:bg-[#1B241D] hover:text-[#F4F7F4]"
+                className="hidden sm:flex h-10 w-10 items-center justify-center rounded-lg border border-[#E4E4E7] bg-white text-[#27272A] hover:bg-[#EAEAEF] hover:text-[#0A0A0B]"
               >
                 <Pencil className="h-4 w-4" />
               </button>
@@ -314,7 +314,7 @@ export function CategoriesView({
                 type="button"
                 onClick={() => setCatToDelete(detail.category)}
                 aria-label="Hapus kategori"
-                className="hidden sm:flex h-10 w-10 items-center justify-center rounded-lg border border-[#232E25] bg-[#111612] text-red-400 hover:bg-red-500/10"
+                className="hidden sm:flex h-10 w-10 items-center justify-center rounded-lg border border-[#E4E4E7] bg-white text-red-600 hover:bg-red-50"
               >
                 <Trash2 className="h-4 w-4" />
               </button>
@@ -323,33 +323,33 @@ export function CategoriesView({
         </div>
 
         {loadingDetail && !detail ? (
-          <div className="h-64 rounded-xl border border-[#232E25] bg-[#111612] animate-pulse" />
+          <div className="h-64 rounded-xl border border-[#E4E4E7] bg-white animate-pulse" />
         ) : detail ? (
           <>
             {/* Category financial summary card */}
-            <div className="rounded-2xl sm:rounded-xl border border-[#232E25] bg-[#111612] p-4 sm:p-5 md:p-6">
+            <div className="rounded-2xl sm:rounded-xl border border-[#E4E4E7] bg-white p-4 sm:p-5 md:p-6">
               <div className="flex flex-col md:flex-row md:items-start justify-between gap-2.5 sm:gap-3">
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
-                    <h2 className="font-display text-lg sm:text-xl font-bold text-[#F4F7F4]">
+                    <h2 className="font-display text-lg sm:text-xl font-bold text-[#0A0A0B]">
                       {detail.category.name}
                     </h2>
                     <span
                       className={`text-xs font-medium ${
                         detail.category.status === 'active'
-                          ? 'text-[#7CFC00]'
-                          : 'text-[#8C9B8F]'
+                          ? 'text-[#0A0A0B]'
+                          : 'text-[#63636B]'
                       }`}
                     >
                       · {detail.category.status === 'active' ? 'Aktif' : 'Tidak Aktif'}
                     </span>
                   </div>
                   {detail.category.description ? (
-                    <p className="mt-1 text-xs sm:text-sm text-[#9AA89D]">
+                    <p className="mt-1 text-xs sm:text-sm text-[#52525B]">
                       {detail.category.description}
                     </p>
                   ) : null}
-                  <div className="mt-1 text-xs text-[#8C9B8F]">
+                  <div className="mt-1 text-xs text-[#63636B]">
                     Periode: {formatDateID(detail.category.startDate)} –{' '}
                     {detail.category.endDate
                       ? formatDateID(detail.category.endDate)
@@ -357,17 +357,17 @@ export function CategoriesView({
                   </div>
                 </div>
 
-                <div className="text-left md:text-right text-xs text-[#9AA89D] shrink-0">
+                <div className="text-left md:text-right text-xs text-[#52525B] shrink-0">
                   <div>
-                    <span className="text-[#7CFC00] font-mono tabular-nums font-semibold">
+                    <span className="text-emerald-700 font-mono tabular-nums font-semibold">
                       {detail.category.paidCount}
                     </span>{' '}
                     Lunas ·{' '}
-                    <span className="text-amber-400 font-mono tabular-nums font-semibold">
+                    <span className="text-amber-700 font-mono tabular-nums font-semibold">
                       {detail.category.partialCount}
                     </span>{' '}
                     Belum Lunas ·{' '}
-                    <span className="text-[#CBD4CD] font-mono tabular-nums font-semibold">
+                    <span className="text-[#27272A] font-mono tabular-nums font-semibold">
                       {detail.category.unpaidCount}
                     </span>{' '}
                     Belum Bayar
@@ -375,22 +375,22 @@ export function CategoriesView({
                 </div>
               </div>
 
-              <div className="mt-4 grid grid-cols-3 gap-2 sm:gap-4 border-t border-[#232E25] pt-4">
+              <div className="mt-4 grid grid-cols-3 gap-2 sm:gap-4 border-t border-[#E4E4E7] pt-4">
                 <div className="min-w-0">
-                  <div className="text-[11px] sm:text-xs text-[#8C9B8F]">Target</div>
-                  <div className="mt-0.5 font-mono tabular-nums text-xs sm:text-lg font-semibold text-[#F4F7F4] truncate">
+                  <div className="text-[11px] sm:text-xs text-[#63636B]">Target</div>
+                  <div className="mt-0.5 font-mono tabular-nums text-xs sm:text-lg font-semibold text-[#0A0A0B] truncate">
                     {formatRupiah(detail.category.totalTarget)}
                   </div>
                 </div>
                 <div className="min-w-0">
-                  <div className="text-[11px] sm:text-xs text-[#8C9B8F]">Terkumpul</div>
-                  <div className="mt-0.5 font-mono tabular-nums text-xs sm:text-lg font-semibold text-[#7CFC00] truncate">
+                  <div className="text-[11px] sm:text-xs text-[#63636B]">Terkumpul</div>
+                  <div className="mt-0.5 font-mono tabular-nums text-xs sm:text-lg font-semibold text-emerald-700 truncate">
                     {formatRupiah(detail.category.totalCollected)}
                   </div>
                 </div>
                 <div className="min-w-0">
-                  <div className="text-[11px] sm:text-xs text-[#8C9B8F]">Kekurangan</div>
-                  <div className="mt-0.5 font-mono tabular-nums text-xs sm:text-lg font-semibold text-amber-400 truncate">
+                  <div className="text-[11px] sm:text-xs text-[#63636B]">Kekurangan</div>
+                  <div className="mt-0.5 font-mono tabular-nums text-xs sm:text-lg font-semibold text-amber-700 truncate">
                     {formatRupiah(detail.category.totalRemaining)}
                   </div>
                 </div>
@@ -416,23 +416,23 @@ export function CategoriesView({
             <div className="space-y-3">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
-                  <h3 className="font-display text-sm font-semibold text-[#F4F7F4]">
+                  <h3 className="font-display text-sm font-semibold text-[#0A0A0B]">
                     Daftar Peserta ({detail.participants.length})
                   </h3>
-                  <p className="text-xs text-[#8C9B8F]">
+                  <p className="text-xs text-[#63636B]">
                     Klik nama peserta untuk langsung mencatat pembayaran cicilan baru.
                   </p>
                 </div>
 
                 <div className="grid grid-cols-[1fr_auto] sm:flex items-center gap-2">
                   <div className="relative flex-1 sm:w-52">
-                    <Search className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 sm:h-3.5 sm:w-3.5 text-[#8C9B8F]" />
+                    <Search className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 sm:h-3.5 sm:w-3.5 text-[#63636B]" />
                     <input
                       type="search"
                       value={participantSearch}
                       onChange={(e) => setParticipantSearch(e.target.value)}
                       placeholder="Cari peserta..."
-                      className="w-full min-h-[44px] sm:min-h-[38px] rounded-xl sm:rounded-lg border border-[#232E25] bg-[#111612] pl-9 sm:pl-8 pr-3 text-base sm:text-xs text-[#F4F7F4] placeholder-[#6F7E72] outline-none focus:border-[#7CFC00]"
+                      className="w-full min-h-[44px] sm:min-h-[38px] rounded-xl sm:rounded-lg border border-[#E4E4E7] bg-white pl-9 sm:pl-8 pr-3 text-base sm:text-xs text-[#0A0A0B] placeholder-[#71717A] outline-none focus:border-[#0A0A0B]"
                     />
                   </div>
                   <select
@@ -443,7 +443,7 @@ export function CategoriesView({
                         e.target.value as 'all' | 'LUNAS' | 'BELUM_LUNAS' | 'BELUM_BAYAR',
                       )
                     }
-                    className="min-h-[44px] sm:min-h-[38px] rounded-xl sm:rounded-lg border border-[#232E25] bg-[#111612] px-2.5 text-sm sm:text-xs text-[#F4F7F4] outline-none focus:border-[#7CFC00]"
+                    className="min-h-[44px] sm:min-h-[38px] rounded-xl sm:rounded-lg border border-[#E4E4E7] bg-white px-2.5 text-sm sm:text-xs text-[#0A0A0B] outline-none focus:border-[#0A0A0B]"
                   >
                     <option value="all">Semua</option>
                     <option value="LUNAS">Lunas</option>
@@ -454,8 +454,8 @@ export function CategoriesView({
               </div>
 
               {filteredParticipants.length === 0 ? (
-                <div className="rounded-xl border border-[#232E25] bg-[#111612] p-8 text-center">
-                  <p className="text-sm text-[#9AA89D]">
+                <div className="rounded-xl border border-[#E4E4E7] bg-white p-8 text-center">
+                  <p className="text-sm text-[#52525B]">
                     {detail.participants.length === 0
                       ? 'Belum ada peserta terdaftar di kategori ini.'
                       : 'Tidak ada peserta sesuai filter.'}
@@ -472,7 +472,7 @@ export function CategoriesView({
                           availableOptions: availablePeople,
                         })
                       }
-                      className="mt-4 inline-flex min-h-[42px] items-center gap-2 rounded-lg bg-[#7CFC00] px-4 text-sm font-semibold text-[#090C0A] hover:bg-[#6EE000]"
+                      className="mt-4 inline-flex min-h-[42px] items-center gap-2 rounded-lg bg-[#0A0A0B] px-4 text-sm font-semibold text-white hover:bg-[#27272A]"
                     >
                       <UserPlus className="h-4 w-4" />
                       <span>Tambah Peserta ke Kategori</span>
@@ -480,11 +480,11 @@ export function CategoriesView({
                   ) : null}
                 </div>
               ) : (
-                <div className="rounded-2xl sm:rounded-xl border border-[#232E25] bg-[#111612] divide-y divide-[#232E25]">
+                <div className="rounded-2xl sm:rounded-xl border border-[#E4E4E7] bg-white divide-y divide-[#E4E4E7]">
                   {filteredParticipants.map((row) => (
                     <div
                       key={row.targetId}
-                      className="p-4 sm:px-5 transition-colors hover:bg-[#161D17]"
+                      className="p-4 sm:px-5 transition-colors hover:bg-[#F4F4F5]"
                     >
                       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                         {/* Click participant name directly -> instant payment modal */}
@@ -504,36 +504,36 @@ export function CategoriesView({
                           className="group min-w-0 flex-1 text-left"
                         >
                           <div className="flex items-center gap-2">
-                            <span className="text-[15px] sm:text-base font-semibold text-[#F4F7F4] group-hover:text-[#7CFC00] transition-colors truncate">
+                            <span className="text-[15px] sm:text-base font-semibold text-[#0A0A0B] group-hover:underline transition-colors truncate">
                               {row.name}
                             </span>
-                            <ChevronRight className="h-4 w-4 shrink-0 text-[#6F7E72] group-hover:text-[#7CFC00]" />
+                            <ChevronRight className="h-4 w-4 shrink-0 text-[#71717A] group-hover:underline" />
                           </div>
-                          <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-[#9AA89D]">
+                          <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-[#52525B]">
                             <span>
                               Target{' '}
-                              <span className="font-mono tabular-nums text-[#F4F7F4]">
+                              <span className="font-mono tabular-nums text-[#0A0A0B]">
                                 {formatRupiah(row.targetAmount)}
                               </span>
                             </span>
                             <span>·</span>
                             <span>
                               Dibayar{' '}
-                              <span className="font-mono tabular-nums text-[#7CFC00]">
+                              <span className="font-mono tabular-nums text-emerald-700">
                                 {formatRupiah(row.totalPaid)}
                               </span>
                             </span>
                             <span>·</span>
                             <span>
                               Sisa{' '}
-                              <span className="font-mono tabular-nums text-amber-400">
+                              <span className="font-mono tabular-nums text-amber-700">
                                 {formatRupiah(row.remaining)}
                               </span>
                             </span>
                             {row.overpayment > 0 ? (
                               <>
                                 <span>·</span>
-                                <span className="font-mono tabular-nums text-[#7CFC00]">
+                                <span className="font-mono tabular-nums text-emerald-700">
                                   Lebih {formatRupiah(row.overpayment)}
                                 </span>
                               </>
@@ -555,7 +555,7 @@ export function CategoriesView({
                                 currentPaid: row.totalPaid,
                               })
                             }
-                            className="flex-1 sm:flex-none min-h-[42px] sm:min-h-[38px] rounded-xl sm:rounded-lg bg-[#7CFC00] px-3 text-xs font-semibold text-[#090C0A] active:bg-[#6EE000] hover:bg-[#6EE000] whitespace-nowrap"
+                            className="flex-1 sm:flex-none min-h-[42px] sm:min-h-[38px] rounded-xl sm:rounded-lg bg-[#0A0A0B] px-3 text-xs font-semibold text-white active:bg-[#27272A] hover:bg-[#27272A] whitespace-nowrap"
                           >
                             Catat Bayar
                           </button>
@@ -572,7 +572,7 @@ export function CategoriesView({
                                 currentTarget: row.targetAmount,
                               })
                             }
-                            className="min-h-[42px] sm:min-h-[38px] rounded-xl sm:rounded-lg border border-[#232E25] px-2.5 text-xs font-medium text-[#CBD4CD] active:bg-[#1B241D] hover:bg-[#1B241D] hover:text-[#F4F7F4] whitespace-nowrap"
+                            className="min-h-[42px] sm:min-h-[38px] rounded-xl sm:rounded-lg border border-[#E4E4E7] px-2.5 text-xs font-medium text-[#27272A] active:bg-[#EAEAEF] hover:bg-[#EAEAEF] hover:text-[#0A0A0B] whitespace-nowrap"
                           >
                             Target
                           </button>
@@ -580,7 +580,7 @@ export function CategoriesView({
                             type="button"
                             onClick={() => onOpenPerson(row.personId)}
                             title="Lihat detail peserta"
-                            className="min-h-[42px] sm:min-h-[38px] rounded-xl sm:rounded-lg border border-[#232E25] px-2.5 text-xs font-medium text-[#9AA89D] active:bg-[#1B241D] hover:bg-[#1B241D] hover:text-[#F4F7F4] whitespace-nowrap"
+                            className="min-h-[42px] sm:min-h-[38px] rounded-xl sm:rounded-lg border border-[#E4E4E7] px-2.5 text-xs font-medium text-[#52525B] active:bg-[#EAEAEF] hover:bg-[#EAEAEF] hover:text-[#0A0A0B] whitespace-nowrap"
                           >
                             Detail
                           </button>
@@ -588,7 +588,7 @@ export function CategoriesView({
                             type="button"
                             onClick={() => setTargetToRemove({ row })}
                             aria-label={`Keluarkan ${row.name} dari kategori`}
-                            className="flex h-[42px] w-[42px] sm:h-[38px] sm:w-[38px] shrink-0 items-center justify-center rounded-xl sm:rounded-lg border border-[#232E25] text-red-400 active:bg-red-500/10 hover:bg-red-500/10"
+                            className="flex h-[42px] w-[42px] sm:h-[38px] sm:w-[38px] shrink-0 items-center justify-center rounded-xl sm:rounded-lg border border-[#E4E4E7] text-red-600 active:bg-red-50 hover:bg-red-50"
                           >
                             <UserMinus className="h-4 w-4 sm:h-3.5 sm:w-3.5" />
                           </button>
@@ -605,32 +605,32 @@ export function CategoriesView({
             </div>
 
             {/* Category Transaction History */}
-            <div className="rounded-xl border border-[#232E25] bg-[#111612] p-5">
-              <h3 className="font-display text-sm font-semibold text-[#F4F7F4] mb-3">
+            <div className="rounded-xl border border-[#E4E4E7] bg-white p-5">
+              <h3 className="font-display text-sm font-semibold text-[#0A0A0B] mb-3">
                 Riwayat Transaksi Kategori ({detail.payments.length})
               </h3>
               {detail.payments.length === 0 ? (
-                <p className="text-xs text-[#8C9B8F]">
+                <p className="text-xs text-[#63636B]">
                   Belum ada transaksi pembayaran pada kategori ini.
                 </p>
               ) : (
-                <div className="divide-y divide-[#232E25]">
+                <div className="divide-y divide-[#E4E4E7]">
                   {detail.payments.slice(0, 10).map((pay) => (
                     <div
                       key={pay.id}
                       className="flex items-center justify-between gap-4 py-2.5 text-xs"
                     >
                       <div className="min-w-0">
-                        <div className="font-medium text-[#F4F7F4] truncate">
+                        <div className="font-medium text-[#0A0A0B] truncate">
                           {pay.personName}
                         </div>
-                        <div className="text-[#8C9B8F]">
+                        <div className="text-[#63636B]">
                           {formatDateID(pay.paymentDate)} · {pay.paymentMethod}
                           {pay.description ? ` · ${pay.description}` : ''}
                           {pay.isOverpayment ? ' · Lebih bayar' : ''}
                         </div>
                       </div>
-                      <div className="font-mono tabular-nums font-semibold text-[#7CFC00] shrink-0">
+                      <div className="font-mono tabular-nums font-semibold text-emerald-700 shrink-0">
                         +{formatRupiah(pay.amount)}
                       </div>
                     </div>
@@ -645,7 +645,7 @@ export function CategoriesView({
         <Modal
           open={catModalOpen}
           onClose={savingCat ? () => {} : () => setCatModalOpen(false)}
-          title={editingCat ? 'Edit Kategori Iuran' : 'Buat Kategori Iuran'}
+          title={editingCat ? 'Edit Kategori' : 'Buat Kategori'}
           subtitle="Atur nama, periode, dan status kategori"
           maxWidthClass="max-w-md"
           footer={
@@ -653,7 +653,7 @@ export function CategoriesView({
               <button
                 type="button"
                 onClick={() => setCatModalOpen(false)}
-                className="min-h-[46px] sm:min-h-[42px] rounded-xl sm:rounded-lg border border-[#232E25] px-4 text-sm font-medium text-[#CBD4CD] active:bg-[#1B241D] hover:bg-[#1B241D]"
+                className="min-h-[46px] sm:min-h-[42px] rounded-xl sm:rounded-lg border border-[#E4E4E7] px-4 text-sm font-medium text-[#27272A] active:bg-[#EAEAEF] hover:bg-[#EAEAEF]"
               >
                 Batal
               </button>
@@ -661,7 +661,7 @@ export function CategoriesView({
                 type="submit"
                 form="category-detail-form"
                 disabled={savingCat}
-                className="min-h-[46px] sm:min-h-[42px] rounded-xl sm:rounded-lg bg-[#7CFC00] px-5 text-sm font-semibold text-[#090C0A] active:bg-[#6EE000] hover:bg-[#6EE000] disabled:opacity-50"
+                className="min-h-[46px] sm:min-h-[42px] rounded-xl sm:rounded-lg bg-[#0A0A0B] px-5 text-sm font-semibold text-white active:bg-[#27272A] hover:bg-[#27272A] disabled:opacity-50"
               >
                 {savingCat ? 'Menyimpan...' : 'Simpan'}
               </button>
@@ -689,7 +689,7 @@ export function CategoriesView({
           open={Boolean(catToDelete)}
           onClose={() => setCatToDelete(null)}
           onConfirm={handleDeleteCat}
-          title="Hapus Kategori Iuran"
+          title="Hapus Kategori"
           description={`Hapus kategori ${catToDelete?.name ?? ''}? Semua target peserta dan transaksi pembayaran di dalam kategori ini akan ikut terhapus permanen.`}
           confirmLabel="Hapus Kategori"
           loading={deletingCat}
@@ -722,7 +722,7 @@ export function CategoriesView({
   return (
     <div className="space-y-5 animate-fade-up">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3">
-        <div className="grid grid-cols-3 sm:flex items-center gap-1 p-1 rounded-xl sm:rounded-lg bg-[#111612] border border-[#232E25] w-full sm:w-auto sm:self-start">
+        <div className="grid grid-cols-3 sm:flex items-center gap-1 p-1 rounded-xl sm:rounded-lg bg-white border border-[#E4E4E7] w-full sm:w-auto sm:self-start">
           {(
             [
               { id: 'all', label: 'Semua' },
@@ -736,8 +736,8 @@ export function CategoriesView({
               onClick={() => setStatusFilter(tab.id)}
               className={`min-h-[40px] sm:min-h-[34px] rounded-lg sm:rounded-md px-2 sm:px-3 text-xs font-medium transition-colors whitespace-nowrap ${
                 statusFilter === tab.id
-                  ? 'bg-[#1F2B21] text-[#F4F7F4]'
-                  : 'text-[#8C9B8F] hover:text-[#F4F7F4]'
+                  ? 'bg-white shadow-xs text-[#0A0A0B]'
+                  : 'text-[#63636B] hover:text-[#0A0A0B]'
               }`}
             >
               {tab.label}
@@ -748,7 +748,7 @@ export function CategoriesView({
         <button
           type="button"
           onClick={openCreateCat}
-          className="flex min-h-[46px] sm:min-h-[42px] items-center justify-center gap-2 rounded-xl sm:rounded-lg bg-[#7CFC00] px-4 text-sm font-semibold text-[#090C0A] active:bg-[#6EE000] hover:bg-[#6EE000] whitespace-nowrap"
+          className="flex min-h-[46px] sm:min-h-[42px] items-center justify-center gap-2 rounded-xl sm:rounded-lg bg-[#0A0A0B] px-4 text-sm font-semibold text-white active:bg-[#27272A] hover:bg-[#27272A] whitespace-nowrap"
         >
           <Plus className="h-4 w-4" />
           <span>Tambah Kategori</span>
@@ -760,25 +760,25 @@ export function CategoriesView({
           {Array.from({ length: 4 }).map((_, i) => (
             <div
               key={i}
-              className="h-44 rounded-xl border border-[#232E25] bg-[#111612] animate-pulse"
+              className="h-44 rounded-xl border border-[#E4E4E7] bg-white animate-pulse"
             />
           ))}
         </div>
       ) : filteredCategories.length === 0 ? (
-        <div className="rounded-xl border border-[#232E25] bg-[#111612] p-10 text-center">
-          <p className="text-sm font-medium text-[#F4F7F4]">
+        <div className="rounded-xl border border-[#E4E4E7] bg-white p-10 text-center">
+          <p className="text-sm font-medium text-[#0A0A0B]">
             {statusFilter === 'all'
-              ? 'Belum ada kategori iuran.'
+              ? 'Belum ada kategori.'
               : 'Tidak ada kategori pada filter ini.'}
           </p>
-          <p className="mt-1 text-xs text-[#8C9B8F]">
-            Buat kategori seperti Kas Bulanan, Iuran Liburan, atau Iuran Acara agar perhitungan keuangan tetap terpisah rapi.
+          <p className="mt-1 text-xs text-[#63636B]">
+            Buat kategori seperti Kas Bulanan, Dana Liburan, atau Dana Acara agar perhitungan keuangan tetap terpisah rapi.
           </p>
           {statusFilter === 'all' ? (
             <button
               type="button"
               onClick={openCreateCat}
-              className="mt-5 inline-flex min-h-[42px] items-center gap-2 rounded-lg bg-[#7CFC00] px-4 text-sm font-semibold text-[#090C0A] hover:bg-[#6EE000]"
+              className="mt-5 inline-flex min-h-[42px] items-center gap-2 rounded-lg bg-[#0A0A0B] px-4 text-sm font-semibold text-white hover:bg-[#27272A]"
             >
               <Plus className="h-4 w-4" />
               <span>Buat Kategori Pertama</span>
@@ -798,7 +798,7 @@ export function CategoriesView({
             return (
               <div
                 key={cat.id}
-                className="flex flex-col rounded-2xl sm:rounded-xl border border-[#232E25] bg-[#111612] p-4 sm:p-5 transition-colors hover:border-[#2F3E32]"
+                className="flex flex-col rounded-2xl sm:rounded-xl border border-[#E4E4E7] bg-white p-4 sm:p-5 transition-colors hover:border-[#D4D4D8]"
               >
                 <div className="flex items-start justify-between gap-2">
                   <button
@@ -806,10 +806,10 @@ export function CategoriesView({
                     onClick={() => onSelectCategory(cat.id)}
                     className="min-w-0 min-h-[44px] flex-1 text-left group"
                   >
-                    <h3 className="font-display text-base font-semibold text-[#F4F7F4] group-hover:text-[#7CFC00] transition-colors truncate">
+                    <h3 className="font-display text-base font-semibold text-[#0A0A0B] group-hover:underline transition-colors truncate">
                       {cat.name}
                     </h3>
-                    <div className="mt-0.5 text-xs text-[#8C9B8F]">
+                    <div className="mt-0.5 text-xs text-[#63636B]">
                       {cat.status === 'active' ? 'Aktif' : 'Tidak Aktif'} ·{' '}
                       {cat.participantCount} peserta · Mulai {formatDateID(cat.startDate)}
                     </div>
@@ -820,7 +820,7 @@ export function CategoriesView({
                       type="button"
                       onClick={() => openEditCat(cat)}
                       aria-label={`Edit ${cat.name}`}
-                      className="flex h-10 w-10 sm:h-8 sm:w-8 items-center justify-center rounded-xl sm:rounded-md text-[#9AA89D] active:bg-[#1B241D] hover:bg-[#1B241D] hover:text-[#F4F7F4]"
+                      className="flex h-10 w-10 sm:h-8 sm:w-8 items-center justify-center rounded-xl sm:rounded-md text-[#52525B] active:bg-[#EAEAEF] hover:bg-[#EAEAEF] hover:text-[#0A0A0B]"
                     >
                       <Pencil className="h-4 w-4 sm:h-3.5 sm:w-3.5" />
                     </button>
@@ -828,7 +828,7 @@ export function CategoriesView({
                       type="button"
                       onClick={() => setCatToDelete(cat)}
                       aria-label={`Hapus ${cat.name}`}
-                      className="flex h-10 w-10 sm:h-8 sm:w-8 items-center justify-center rounded-xl sm:rounded-md text-red-400 active:bg-red-500/10 hover:bg-red-500/10"
+                      className="flex h-10 w-10 sm:h-8 sm:w-8 items-center justify-center rounded-xl sm:rounded-md text-red-600 active:bg-red-50 hover:bg-red-50"
                     >
                       <Trash2 className="h-4 w-4 sm:h-3.5 sm:w-3.5" />
                     </button>
@@ -836,27 +836,27 @@ export function CategoriesView({
                 </div>
 
                 {cat.description ? (
-                  <p className="mt-2 text-xs text-[#9AA89D] line-clamp-2">
+                  <p className="mt-2 text-xs text-[#52525B] line-clamp-2">
                     {cat.description}
                   </p>
                 ) : null}
 
-                <div className="mt-3.5 grid grid-cols-3 gap-1.5 sm:gap-2 border-t border-[#232E25] pt-3.5 text-xs">
+                <div className="mt-3.5 grid grid-cols-3 gap-1.5 sm:gap-2 border-t border-[#E4E4E7] pt-3.5 text-xs">
                   <div className="min-w-0">
-                    <div className="text-[11px] text-[#8C9B8F]">Target</div>
-                    <div className="mt-0.5 font-mono tabular-nums text-[11px] sm:text-xs font-medium text-[#F4F7F4] truncate">
+                    <div className="text-[11px] text-[#63636B]">Target</div>
+                    <div className="mt-0.5 font-mono tabular-nums text-[11px] sm:text-xs font-medium text-[#0A0A0B] truncate">
                       {formatRupiah(cat.totalTarget)}
                     </div>
                   </div>
                   <div className="min-w-0">
-                    <div className="text-[11px] text-[#8C9B8F]">Terkumpul</div>
-                    <div className="mt-0.5 font-mono tabular-nums text-[11px] sm:text-xs font-medium text-[#7CFC00] truncate">
+                    <div className="text-[11px] text-[#63636B]">Terkumpul</div>
+                    <div className="mt-0.5 font-mono tabular-nums text-[11px] sm:text-xs font-medium text-emerald-700 truncate">
                       {formatRupiah(cat.totalCollected)}
                     </div>
                   </div>
                   <div className="min-w-0">
-                    <div className="text-[11px] text-[#8C9B8F]">Kurang</div>
-                    <div className="mt-0.5 font-mono tabular-nums text-[11px] sm:text-xs font-medium text-amber-400 truncate">
+                    <div className="text-[11px] text-[#63636B]">Kurang</div>
+                    <div className="mt-0.5 font-mono tabular-nums text-[11px] sm:text-xs font-medium text-amber-700 truncate">
                       {formatRupiah(cat.totalRemaining)}
                     </div>
                   </div>
@@ -866,8 +866,8 @@ export function CategoriesView({
                   <ProgressBar progress={cat.progress} status={barStatus} />
                 </div>
 
-                <div className="mt-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pt-3 border-t border-[#232E25] text-xs">
-                  <span className="text-[#8C9B8F]">
+                <div className="mt-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pt-3 border-t border-[#E4E4E7] text-xs">
+                  <span className="text-[#63636B]">
                     <span className={getStatusTextClass('LUNAS')}>
                       {cat.paidCount} lunas
                     </span>{' '}
@@ -893,7 +893,7 @@ export function CategoriesView({
                           availableOptions: availablePeople,
                         });
                       }}
-                      className="inline-flex min-h-[42px] sm:min-h-[36px] items-center justify-center gap-1.5 rounded-xl sm:rounded-lg border border-[#232E25] bg-[#161D17] px-3 text-xs font-medium text-[#F4F7F4] transition-colors active:border-[#7CFC00]/50 hover:border-[#7CFC00]/50 hover:text-[#7CFC00] whitespace-nowrap"
+                      className="inline-flex min-h-[42px] sm:min-h-[36px] items-center justify-center gap-1.5 rounded-xl sm:rounded-lg border border-[#E4E4E7] bg-[#F4F4F5] px-3 text-xs font-medium text-[#0A0A0B] transition-colors active:border-[#0A0A0B]/40 hover:border-[#0A0A0B]/40 hover:text-[#0A0A0B] whitespace-nowrap"
                     >
                       <UserPlus className="h-3.5 w-3.5" />
                       <span>Tambah Peserta</span>
@@ -901,7 +901,7 @@ export function CategoriesView({
                     <button
                       type="button"
                       onClick={() => onSelectCategory(cat.id)}
-                      className="inline-flex min-h-[42px] sm:min-h-[36px] items-center justify-center gap-1 rounded-xl sm:rounded-lg bg-[#7CFC00]/10 sm:bg-transparent px-3 sm:px-1.5 font-semibold text-[#7CFC00] active:bg-[#7CFC00]/20 hover:underline whitespace-nowrap"
+                      className="inline-flex min-h-[42px] sm:min-h-[36px] items-center justify-center gap-1 rounded-xl sm:rounded-lg bg-[#F4F4F5] sm:bg-transparent px-3 sm:px-1.5 font-semibold text-[#0A0A0B] active:bg-[#E4E4E7] hover:underline whitespace-nowrap"
                     >
                       <span>Buka</span>
                       <ChevronRight className="h-3.5 w-3.5" />
@@ -918,7 +918,7 @@ export function CategoriesView({
       <Modal
         open={catModalOpen}
         onClose={savingCat ? () => {} : () => setCatModalOpen(false)}
-        title={editingCat ? 'Edit Kategori Iuran' : 'Buat Kategori Iuran Baru'}
+        title={editingCat ? 'Edit Kategori' : 'Buat Kategori Baru'}
         subtitle="Atur nama, periode, dan status kategori"
         maxWidthClass="max-w-md"
         footer={
@@ -926,7 +926,7 @@ export function CategoriesView({
             <button
               type="button"
               onClick={() => setCatModalOpen(false)}
-              className="min-h-[46px] sm:min-h-[42px] rounded-xl sm:rounded-lg border border-[#232E25] px-4 text-sm font-medium text-[#CBD4CD] active:bg-[#1B241D] hover:bg-[#1B241D]"
+              className="min-h-[46px] sm:min-h-[42px] rounded-xl sm:rounded-lg border border-[#E4E4E7] px-4 text-sm font-medium text-[#27272A] active:bg-[#EAEAEF] hover:bg-[#EAEAEF]"
             >
               Batal
             </button>
@@ -934,7 +934,7 @@ export function CategoriesView({
               type="submit"
               form="category-list-form"
               disabled={savingCat}
-              className="min-h-[46px] sm:min-h-[42px] rounded-xl sm:rounded-lg bg-[#7CFC00] px-5 text-sm font-semibold text-[#090C0A] active:bg-[#6EE000] hover:bg-[#6EE000] disabled:opacity-50"
+              className="min-h-[46px] sm:min-h-[42px] rounded-xl sm:rounded-lg bg-[#0A0A0B] px-5 text-sm font-semibold text-white active:bg-[#27272A] hover:bg-[#27272A] disabled:opacity-50"
             >
               {savingCat ? 'Menyimpan...' : 'Simpan'}
             </button>
@@ -962,7 +962,7 @@ export function CategoriesView({
         open={Boolean(catToDelete)}
         onClose={() => setCatToDelete(null)}
         onConfirm={handleDeleteCat}
-        title="Hapus Kategori Iuran"
+        title="Hapus Kategori"
         description={`Hapus kategori ${catToDelete?.name ?? ''}? Semua target peserta dan transaksi pembayaran di dalam kategori ini akan ikut terhapus permanen.`}
         confirmLabel="Hapus Kategori"
         loading={deletingCat}
@@ -1005,13 +1005,13 @@ function CategoryForm({
   return (
     <form id={formId} onSubmit={(e) => void onSubmit(e)} className="space-y-3.5 sm:space-y-4">
       {formError ? (
-        <div className="rounded-xl border border-red-500/30 bg-red-500/10 px-3.5 py-2.5 text-xs text-red-200">
+        <div className="rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs text-red-700">
           {formError}
         </div>
       ) : null}
 
       <div className="space-y-1.5">
-        <label className="block text-xs font-medium text-[#CBD4CD]">
+        <label className="block text-xs font-medium text-[#27272A]">
           Nama Kategori
         </label>
         <input
@@ -1019,27 +1019,27 @@ function CategoryForm({
           required
           value={formName}
           onChange={(e) => setFormName(e.target.value)}
-          placeholder="Contoh: Kas Bulanan / Iuran Liburan"
-          className="block w-full min-w-0 max-w-full min-h-[46px] rounded-xl border border-[#232E25] bg-[#0D110E] px-3 text-base sm:text-sm text-[#F4F7F4] placeholder-[#5B685E] outline-none focus:border-[#7CFC00]"
+          placeholder="Contoh: Kas Bulanan / Dana Liburan"
+          className="block w-full min-w-0 max-w-full min-h-[46px] rounded-xl border border-[#E4E4E7] bg-[#F7F7F8] px-3 text-base sm:text-sm text-[#0A0A0B] placeholder-[#8E8E93] outline-none focus:border-[#0A0A0B]"
         />
       </div>
 
       <div className="space-y-1.5">
-        <label className="block text-xs font-medium text-[#CBD4CD]">
-          Deskripsi <span className="font-normal text-[#8C9B8F]">(opsional)</span>
+        <label className="block text-xs font-medium text-[#27272A]">
+          Deskripsi <span className="font-normal text-[#63636B]">(opsional)</span>
         </label>
         <textarea
           rows={2}
           value={formDesc}
           onChange={(e) => setFormDesc(e.target.value)}
-          placeholder="Keterangan singkat tujuan iuran..."
-          className="block w-full min-w-0 max-w-full rounded-xl border border-[#232E25] bg-[#0D110E] px-3 py-2.5 text-base sm:text-sm text-[#F4F7F4] placeholder-[#5B685E] outline-none focus:border-[#7CFC00] resize-none"
+          placeholder="Keterangan singkat tujuan kategori..."
+          className="block w-full min-w-0 max-w-full rounded-xl border border-[#E4E4E7] bg-[#F7F7F8] px-3 py-2.5 text-base sm:text-sm text-[#0A0A0B] placeholder-[#8E8E93] outline-none focus:border-[#0A0A0B] resize-none"
         />
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
         <div className="min-w-0 space-y-1.5">
-          <label className="block text-xs font-medium text-[#CBD4CD]">
+          <label className="block text-xs font-medium text-[#27272A]">
             Tanggal Mulai
           </label>
           <input
@@ -1047,30 +1047,30 @@ function CategoryForm({
             required
             value={formStart}
             onChange={(e) => setFormStart(e.target.value)}
-            className="block w-full min-w-0 max-w-full min-h-[46px] rounded-xl border border-[#232E25] bg-[#0D110E] px-3 font-mono text-base sm:text-sm text-[#F4F7F4] outline-none focus:border-[#7CFC00]"
+            className="block w-full min-w-0 max-w-full min-h-[46px] rounded-xl border border-[#E4E4E7] bg-[#F7F7F8] px-3 font-mono text-base sm:text-sm text-[#0A0A0B] outline-none focus:border-[#0A0A0B]"
           />
         </div>
         <div className="min-w-0 space-y-1.5">
-          <label className="block text-xs font-medium text-[#CBD4CD]">
-            Tanggal Selesai <span className="font-normal text-[#8C9B8F]">(opsional)</span>
+          <label className="block text-xs font-medium text-[#27272A]">
+            Tanggal Selesai <span className="font-normal text-[#63636B]">(opsional)</span>
           </label>
           <input
             type="date"
             value={formEnd}
             onChange={(e) => setFormEnd(e.target.value)}
-            className="block w-full min-w-0 max-w-full min-h-[46px] rounded-xl border border-[#232E25] bg-[#0D110E] px-3 font-mono text-base sm:text-sm text-[#F4F7F4] outline-none focus:border-[#7CFC00]"
+            className="block w-full min-w-0 max-w-full min-h-[46px] rounded-xl border border-[#E4E4E7] bg-[#F7F7F8] px-3 font-mono text-base sm:text-sm text-[#0A0A0B] outline-none focus:border-[#0A0A0B]"
           />
         </div>
       </div>
 
       <div className="space-y-1.5">
-        <label className="block text-xs font-medium text-[#CBD4CD]">
+        <label className="block text-xs font-medium text-[#27272A]">
           Status Kategori
         </label>
         <select
           value={formStatus}
           onChange={(e) => setFormStatus(e.target.value as CategoryStatus)}
-          className="block w-full min-w-0 max-w-full min-h-[46px] rounded-xl border border-[#232E25] bg-[#0D110E] px-3 text-base sm:text-sm text-[#F4F7F4] outline-none focus:border-[#7CFC00]"
+          className="block w-full min-w-0 max-w-full min-h-[46px] rounded-xl border border-[#E4E4E7] bg-[#F7F7F8] px-3 text-base sm:text-sm text-[#0A0A0B] outline-none focus:border-[#0A0A0B]"
         >
           <option value="active">Aktif</option>
           <option value="inactive">Tidak Aktif</option>

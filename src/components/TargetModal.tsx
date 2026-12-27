@@ -208,7 +208,7 @@ export function TargetModal({
             type="button"
             disabled={submitting}
             onClick={onClose}
-            className="min-h-[46px] sm:min-h-[42px] rounded-xl sm:rounded-lg border border-[#232E25] px-4 text-sm font-medium text-[#CBD4CD] active:bg-[#1B241D] hover:bg-[#1B241D] hover:text-[#F4F7F4] disabled:opacity-50"
+            className="min-h-[46px] sm:min-h-[42px] rounded-xl sm:rounded-lg border border-[#E4E4E7] px-4 text-sm font-medium text-[#27272A] active:bg-[#EAEAEF] hover:bg-[#EAEAEF] hover:text-[#0A0A0B] disabled:opacity-50"
           >
             Batal
           </button>
@@ -219,7 +219,7 @@ export function TargetModal({
               submitting ||
               (!isEdit && !isNewPersonInCategory && !hasExistingOptions)
             }
-            className="min-h-[46px] sm:min-h-[42px] rounded-xl sm:rounded-lg bg-[#7CFC00] px-5 text-sm font-semibold text-[#090C0A] active:bg-[#6EE000] hover:bg-[#6EE000] disabled:opacity-50"
+            className="min-h-[46px] sm:min-h-[42px] rounded-xl sm:rounded-lg bg-[#0A0A0B] px-5 text-sm font-semibold text-white active:bg-[#27272A] hover:bg-[#27272A] disabled:opacity-50"
           >
             {submitting
               ? 'Menyimpan...'
@@ -234,7 +234,7 @@ export function TargetModal({
     >
       <form id={formId} onSubmit={(e) => void handleSubmit(e)} className="space-y-4">
         {formError ? (
-          <div className="rounded-xl border border-red-500/30 bg-red-500/10 px-3.5 py-2.5 text-xs text-red-200">
+          <div className="rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs text-red-700">
             {formError}
           </div>
         ) : null}
@@ -242,7 +242,7 @@ export function TargetModal({
         {isNewPersonInCategory ? (
           <>
             <div className="space-y-1.5">
-              <label className="block text-xs font-medium text-[#CBD4CD]">
+              <label className="block text-xs font-medium text-[#27272A]">
                 Nama Peserta
               </label>
               <input
@@ -253,13 +253,13 @@ export function TargetModal({
                 value={newName}
                 onChange={(e) => setNewName(e.target.value)}
                 placeholder="Contoh: Andi Saputra"
-                className="w-full min-h-[46px] rounded-xl border border-[#232E25] bg-[#0D110E] px-3 text-base sm:text-sm text-[#F4F7F4] placeholder-[#5B685E] outline-none focus:border-[#7CFC00]"
+                className="w-full min-h-[46px] rounded-xl border border-[#E4E4E7] bg-[#F7F7F8] px-3 text-base sm:text-sm text-[#0A0A0B] placeholder-[#8E8E93] outline-none focus:border-[#0A0A0B]"
               />
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
               <div className="space-y-1.5">
-                <label className="block text-xs font-medium text-[#CBD4CD]">
+                <label className="block text-xs font-medium text-[#27272A]">
                   Nomor HP (opsional)
                 </label>
                 <input
@@ -268,12 +268,12 @@ export function TargetModal({
                   value={newPhone}
                   onChange={(e) => setNewPhone(e.target.value)}
                   placeholder="0812..."
-                  className="w-full min-h-[46px] rounded-xl border border-[#232E25] bg-[#0D110E] px-3 font-mono text-base sm:text-sm text-[#F4F7F4] placeholder-[#5B685E] outline-none focus:border-[#7CFC00]"
+                  className="w-full min-h-[46px] rounded-xl border border-[#E4E4E7] bg-[#F7F7F8] px-3 font-mono text-base sm:text-sm text-[#0A0A0B] placeholder-[#8E8E93] outline-none focus:border-[#0A0A0B]"
                 />
               </div>
 
               <div className="space-y-1.5">
-                <label className="block text-xs font-medium text-[#CBD4CD]">
+                <label className="block text-xs font-medium text-[#27272A]">
                   Catatan Peserta (opsional)
                 </label>
                 <input
@@ -282,20 +282,20 @@ export function TargetModal({
                   value={newNotes}
                   onChange={(e) => setNewNotes(e.target.value)}
                   placeholder="Keterangan singkat..."
-                  className="w-full min-h-[46px] rounded-xl border border-[#232E25] bg-[#0D110E] px-3 text-base sm:text-sm text-[#F4F7F4] placeholder-[#5B685E] outline-none focus:border-[#7CFC00]"
+                  className="w-full min-h-[46px] rounded-xl border border-[#E4E4E7] bg-[#F7F7F8] px-3 text-base sm:text-sm text-[#0A0A0B] placeholder-[#8E8E93] outline-none focus:border-[#0A0A0B]"
                 />
               </div>
             </div>
           </>
         ) : !isEdit && context.availableOptions ? (
           <div className="space-y-1.5">
-            <label className="block text-xs font-medium text-[#CBD4CD]">
+            <label className="block text-xs font-medium text-[#27272A]">
               {context.selectType === 'category'
-                ? 'Pilih Kategori Iuran'
+                ? 'Pilih Kategori'
                 : 'Pilih Peserta'}
             </label>
             {context.availableOptions.length === 0 ? (
-              <div className="rounded-xl border border-[#232E25] bg-[#0D110E] p-3.5 text-xs text-[#9AA89D]">
+              <div className="rounded-xl border border-[#E4E4E7] bg-[#F7F7F8] p-3.5 text-xs text-[#52525B]">
                 {context.selectType === 'category'
                   ? 'Peserta ini sudah terdaftar di seluruh kategori yang tersedia.'
                   : 'Seluruh peserta sudah terdaftar di kategori ini.'}
@@ -305,7 +305,7 @@ export function TargetModal({
                 value={selectedId}
                 onChange={(e) => setSelectedId(e.target.value)}
                 required
-                className="w-full min-h-[46px] rounded-xl border border-[#232E25] bg-[#0D110E] px-3 text-base sm:text-sm text-[#F4F7F4] outline-none focus:border-[#7CFC00]"
+                className="w-full min-h-[46px] rounded-xl border border-[#E4E4E7] bg-[#F7F7F8] px-3 text-base sm:text-sm text-[#0A0A0B] outline-none focus:border-[#0A0A0B]"
               >
                 {context.availableOptions.map((opt) => (
                   <option key={opt.id} value={opt.id}>
@@ -319,20 +319,20 @@ export function TargetModal({
         ) : null}
 
         {isEdit && context.currentTarget !== undefined ? (
-          <div className="flex items-center justify-between rounded-xl border border-[#232E25] bg-[#0D110E] px-3.5 py-3 text-xs">
-            <span className="text-[#9AA89D]">Target sebelumnya</span>
-            <span className="font-mono tabular-nums font-medium text-[#F4F7F4]">
+          <div className="flex items-center justify-between rounded-xl border border-[#E4E4E7] bg-[#F7F7F8] px-3.5 py-3 text-xs">
+            <span className="text-[#52525B]">Target sebelumnya</span>
+            <span className="font-mono tabular-nums font-medium text-[#0A0A0B]">
               {formatRupiah(context.currentTarget)}
             </span>
           </div>
         ) : null}
 
         <div className="space-y-1.5">
-          <label className="block text-xs font-medium text-[#CBD4CD]">
+          <label className="block text-xs font-medium text-[#27272A]">
             {isEdit ? 'Target Baru (Rp)' : 'Nominal Target (Rp)'}
           </label>
           <div className="relative">
-            <span className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 font-mono text-sm text-[#8C9B8F]">
+            <span className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 font-mono text-sm text-[#63636B]">
               Rp
             </span>
             <input
@@ -342,13 +342,13 @@ export function TargetModal({
               value={amountInput}
               onChange={(e) => setAmountInput(formatDigitsInput(e.target.value))}
               placeholder="500.000"
-              className="w-full min-h-[48px] rounded-xl border border-[#232E25] bg-[#0D110E] pl-10 pr-3.5 font-mono tabular-nums text-lg font-semibold text-[#F4F7F4] placeholder-[#5B685E] outline-none focus:border-[#7CFC00]"
+              className="w-full min-h-[48px] rounded-xl border border-[#E4E4E7] bg-[#F7F7F8] pl-10 pr-3.5 font-mono tabular-nums text-lg font-semibold text-[#0A0A0B] placeholder-[#8E8E93] outline-none focus:border-[#0A0A0B]"
             />
           </div>
         </div>
 
         <div className="space-y-1.5">
-          <label className="block text-xs font-medium text-[#CBD4CD]">
+          <label className="block text-xs font-medium text-[#27272A]">
             {isEdit
               ? 'Catatan Perubahan Target (wajib)'
               : 'Catatan Target Awal (opsional)'}
@@ -364,24 +364,24 @@ export function TargetModal({
                 ? 'Contoh: Tambahan biaya penginapan / keringanan'
                 : 'Contoh: Target standar anggota'
             }
-            className="w-full min-h-[46px] rounded-xl border border-[#232E25] bg-[#0D110E] px-3 text-base sm:text-sm text-[#F4F7F4] placeholder-[#5B685E] outline-none focus:border-[#7CFC00]"
+            className="w-full min-h-[46px] rounded-xl border border-[#E4E4E7] bg-[#F7F7F8] px-3 text-base sm:text-sm text-[#0A0A0B] placeholder-[#8E8E93] outline-none focus:border-[#0A0A0B]"
           />
           {isEdit ? (
-            <p className="text-[11px] leading-relaxed text-[#8C9B8F]">
+            <p className="text-[11px] leading-relaxed text-[#63636B]">
               Perubahan target tidak akan mengubah atau menghapus riwayat pembayaran yang sudah tercatat.
             </p>
           ) : null}
         </div>
 
         {!isEdit && context.selectType === 'person' && hasExistingOptions ? (
-          <div className="border-t border-[#232E25] pt-2 text-center">
+          <div className="border-t border-[#E4E4E7] pt-2 text-center">
             <button
               type="button"
               onClick={() => {
                 setFormError(null);
                 setPickExisting((v) => !v);
               }}
-              className="inline-flex min-h-[44px] items-center justify-center px-3 text-xs font-medium text-[#9AA89D] underline underline-offset-4 transition-colors active:text-[#7CFC00] hover:text-[#7CFC00]"
+              className="inline-flex min-h-[44px] items-center justify-center px-3 text-xs font-medium text-[#52525B] underline underline-offset-4 transition-colors active:text-[#0A0A0B] hover:text-[#0A0A0B]"
             >
               {pickExisting
                 ? 'Kembali ke form buat peserta baru'
@@ -391,36 +391,36 @@ export function TargetModal({
         ) : null}
 
         {isEdit ? (
-          <div className="mt-4 border-t border-[#232E25] pt-4">
-            <div className="mb-2.5 flex items-center gap-2 text-xs font-medium text-[#CBD4CD]">
-              <History className="h-3.5 w-3.5 text-[#9AA89D]" />
+          <div className="mt-4 border-t border-[#E4E4E7] pt-4">
+            <div className="mb-2.5 flex items-center gap-2 text-xs font-medium text-[#27272A]">
+              <History className="h-3.5 w-3.5 text-[#52525B]" />
               <span>Riwayat Perubahan Target</span>
             </div>
             {loadingHistory ? (
               <div className="space-y-2">
-                <div className="h-10 rounded-lg bg-[#161D17] animate-pulse" />
-                <div className="h-10 rounded-lg bg-[#161D17] animate-pulse" />
+                <div className="h-10 rounded-lg bg-[#F4F4F5] animate-pulse" />
+                <div className="h-10 rounded-lg bg-[#F4F4F5] animate-pulse" />
               </div>
             ) : history.length === 0 ? (
-              <p className="text-xs text-[#8C9B8F]">
+              <p className="text-xs text-[#63636B]">
                 Belum ada catatan perubahan target sebelumnya.
               </p>
             ) : (
-              <div className="max-h-44 divide-y divide-[#232E25] overflow-y-auto overscroll-contain rounded-xl border border-[#232E25] bg-[#0D110E] px-3.5">
+              <div className="max-h-44 divide-y divide-[#E4E4E7] overflow-y-auto overscroll-contain rounded-xl border border-[#E4E4E7] bg-[#F7F7F8] px-3.5">
                 {history.map((h) => (
                   <div key={h.id} className="py-2.5 text-xs">
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="font-mono tabular-nums text-[#F4F7F4]">
+                      <span className="font-mono tabular-nums text-[#0A0A0B]">
                         {h.oldTarget === 0
                           ? `Awal: ${formatRupiah(h.newTarget)}`
                           : `${formatRupiah(h.oldTarget)} → ${formatRupiah(h.newTarget)}`}
                       </span>
-                      <span className="text-[11px] text-[#8C9B8F]">
+                      <span className="text-[11px] text-[#63636B]">
                         {formatDateTimeID(h.changedAt)}
                       </span>
                     </div>
                     {h.changeNote ? (
-                      <p className="mt-1 text-[#9AA89D]">{h.changeNote}</p>
+                      <p className="mt-1 text-[#52525B]">{h.changeNote}</p>
                     ) : null}
                   </div>
                 ))}

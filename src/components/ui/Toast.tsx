@@ -23,19 +23,19 @@ export function ToastContainer({ items, onDismiss }: ToastContainerProps) {
       {items.map((item) => (
         <div
           key={item.id}
-          className="pointer-events-auto flex items-center gap-2.5 rounded-xl border border-[#232E25] bg-[#161D17]/95 backdrop-blur-md pl-3.5 pr-1.5 py-2 text-sm text-[#F4F7F4] shadow-lg animate-fade-up"
+          className="pointer-events-auto flex items-center gap-2.5 rounded-xl border border-[#E4E4E7] bg-white/95 backdrop-blur-md pl-3.5 pr-1.5 py-2 text-sm text-[#0A0A0B] shadow-md shadow-black/5 animate-fade-up"
         >
           {item.type === 'success' ? (
-            <CheckCircle2 className="h-4.5 w-4.5 shrink-0 text-[#7CFC00]" />
+            <CheckCircle2 className="h-4.5 w-4.5 shrink-0 text-emerald-700" />
           ) : (
-            <AlertCircle className="h-4.5 w-4.5 shrink-0 text-red-400" />
+            <AlertCircle className="h-4.5 w-4.5 shrink-0 text-red-600" />
           )}
-          <span className="flex-1 py-1 leading-snug text-[#E8EEE9]">{item.message}</span>
+          <span className="flex-1 py-1 leading-snug text-[#18181B]">{item.message}</span>
           <button
             type="button"
             onClick={() => onDismiss(item.id)}
             aria-label="Tutup notifikasi"
-            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-[#8C9B8F] active:bg-[#232E25] hover:text-[#F4F7F4]"
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-[#63636B] active:bg-[#EAEAEF] hover:text-[#0A0A0B]"
           >
             <X className="h-4 w-4" />
           </button>

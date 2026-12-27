@@ -83,13 +83,13 @@ export function TransactionsView({
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-2.5 sm:gap-3">
         <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-2.5 flex-1">
           <div className="relative flex-1 sm:max-w-sm">
-            <Search className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#8C9B8F]" />
+            <Search className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#63636B]" />
             <input
               type="search"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Cari peserta atau keterangan..."
-              className="w-full min-h-[44px] sm:min-h-[42px] rounded-xl sm:rounded-lg border border-[#232E25] bg-[#111612] pl-10 pr-3 text-base sm:text-sm text-[#F4F7F4] placeholder-[#6F7E72] outline-none focus:border-[#7CFC00]"
+              className="w-full min-h-[44px] sm:min-h-[42px] rounded-xl sm:rounded-lg border border-[#E4E4E7] bg-white pl-10 pr-3 text-base sm:text-sm text-[#0A0A0B] placeholder-[#71717A] outline-none focus:border-[#0A0A0B]"
             />
           </div>
 
@@ -98,7 +98,7 @@ export function TransactionsView({
               value={categoryId}
               onChange={(e) => setCategoryId(e.target.value)}
               aria-label="Filter kategori"
-              className="min-w-0 min-h-[44px] sm:min-h-[42px] rounded-xl sm:rounded-lg border border-[#232E25] bg-[#111612] px-3 text-base sm:text-sm text-[#F4F7F4] outline-none focus:border-[#7CFC00]"
+              className="min-w-0 min-h-[44px] sm:min-h-[42px] rounded-xl sm:rounded-lg border border-[#E4E4E7] bg-white px-3 text-base sm:text-sm text-[#0A0A0B] outline-none focus:border-[#0A0A0B]"
             >
               <option value="all">Semua Kategori</option>
               {categories.map((cat) => (
@@ -111,17 +111,17 @@ export function TransactionsView({
             <button
               type="button"
               onClick={() => setSort((s) => (s === 'newest' ? 'oldest' : 'newest'))}
-              className="inline-flex min-h-[44px] sm:min-h-[42px] items-center justify-center gap-1.5 rounded-xl sm:rounded-lg border border-[#232E25] bg-[#111612] px-3.5 text-sm font-medium text-[#CBD4CD] active:bg-[#1B241D] hover:bg-[#1B241D] hover:text-[#F4F7F4] whitespace-nowrap"
+              className="inline-flex min-h-[44px] sm:min-h-[42px] items-center justify-center gap-1.5 rounded-xl sm:rounded-lg border border-[#E4E4E7] bg-white px-3.5 text-sm font-medium text-[#27272A] active:bg-[#EAEAEF] hover:bg-[#EAEAEF] hover:text-[#0A0A0B] whitespace-nowrap"
             >
-              <ArrowUpDown className="h-4 w-4 text-[#8C9B8F]" />
+              <ArrowUpDown className="h-4 w-4 text-[#63636B]" />
               <span>{sort === 'newest' ? 'Terbaru' : 'Terlama'}</span>
             </button>
           </div>
         </div>
 
-        <div className="text-xs text-[#9AA89D] shrink-0">
+        <div className="text-xs text-[#52525B] shrink-0">
           {payments.length} transaksi · Total{' '}
-          <span className="font-mono tabular-nums font-semibold text-[#7CFC00]">
+          <span className="font-mono tabular-nums font-semibold text-emerald-700">
             {formatRupiah(totalDisplayed)}
           </span>
         </div>
@@ -132,49 +132,49 @@ export function TransactionsView({
           {Array.from({ length: 5 }).map((_, i) => (
             <div
               key={i}
-              className="h-14 rounded-xl border border-[#232E25] bg-[#111612] animate-pulse"
+              className="h-14 rounded-xl border border-[#E4E4E7] bg-white animate-pulse"
             />
           ))}
         </div>
       ) : payments.length === 0 ? (
-        <div className="rounded-xl border border-[#232E25] bg-[#111612] p-10 text-center">
-          <p className="text-sm font-medium text-[#F4F7F4]">
+        <div className="rounded-xl border border-[#E4E4E7] bg-white p-10 text-center">
+          <p className="text-sm font-medium text-[#0A0A0B]">
             Belum ada riwayat transaksi.
           </p>
-          <p className="mt-1 text-xs text-[#8C9B8F]">
-            Transaksi pembayaran yang Anda catat dari kategori iuran atau detail peserta akan muncul di sini.
+          <p className="mt-1 text-xs text-[#63636B]">
+            Transaksi pembayaran yang Anda catat dari kategori atau detail peserta akan muncul di sini.
           </p>
         </div>
       ) : (
         <>
           {/* Desktop table */}
-          <div className="hidden md:block rounded-xl border border-[#232E25] bg-[#111612] overflow-x-auto">
+          <div className="hidden md:block rounded-xl border border-[#E4E4E7] bg-white overflow-x-auto">
             <table className="w-full text-left border-collapse min-w-[780px]">
               <thead>
-                <tr className="border-b border-[#232E25] text-xs font-medium text-[#8C9B8F]">
+                <tr className="border-b border-[#E4E4E7] text-xs font-medium text-[#63636B]">
                   <th className="py-3.5 px-5">Tanggal</th>
                   <th className="py-3.5 px-4">Nama Peserta</th>
-                  <th className="py-3.5 px-4">Kategori Iuran</th>
+                  <th className="py-3.5 px-4">Kategori</th>
                   <th className="py-3.5 px-4 text-right">Nominal</th>
                   <th className="py-3.5 px-4">Metode</th>
                   <th className="py-3.5 px-4">Keterangan</th>
                   <th className="py-3.5 px-5 text-right">Aksi</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#232E25] text-sm">
+              <tbody className="divide-y divide-[#E4E4E7] text-sm">
                 {payments.map((pay) => (
                   <tr
                     key={pay.id}
-                    className="transition-colors hover:bg-[#161D17]"
+                    className="transition-colors hover:bg-[#F4F4F5]"
                   >
-                    <td className="py-3 px-5 font-mono tabular-nums text-xs text-[#CBD4CD] whitespace-nowrap">
+                    <td className="py-3 px-5 font-mono tabular-nums text-xs text-[#27272A] whitespace-nowrap">
                       {formatDateID(pay.paymentDate)}
                     </td>
                     <td className="py-3 px-4">
                       <button
                         type="button"
                         onClick={() => onOpenPerson(pay.personId)}
-                        className="font-medium text-[#F4F7F4] hover:text-[#7CFC00] text-left"
+                        className="font-medium text-[#0A0A0B] hover:text-[#0A0A0B] text-left"
                       >
                         {pay.personName}
                       </button>
@@ -183,23 +183,23 @@ export function TransactionsView({
                       <button
                         type="button"
                         onClick={() => onOpenCategory(pay.categoryId)}
-                        className="text-xs text-[#9AA89D] hover:text-[#F4F7F4] text-left"
+                        className="text-xs text-[#52525B] hover:text-[#0A0A0B] text-left"
                       >
                         {pay.categoryName}
                       </button>
                     </td>
-                    <td className="py-3 px-4 text-right font-mono tabular-nums text-xs font-semibold text-[#7CFC00] whitespace-nowrap">
+                    <td className="py-3 px-4 text-right font-mono tabular-nums text-xs font-semibold text-emerald-700 whitespace-nowrap">
                       {formatRupiah(pay.amount)}
                       {pay.isOverpayment ? (
-                        <div className="font-sans text-[10px] font-normal text-amber-400">
+                        <div className="font-sans text-[10px] font-normal text-amber-700">
                           Lebih bayar
                         </div>
                       ) : null}
                     </td>
-                    <td className="py-3 px-4 text-xs text-[#CBD4CD] whitespace-nowrap">
+                    <td className="py-3 px-4 text-xs text-[#27272A] whitespace-nowrap">
                       {pay.paymentMethod}
                     </td>
-                    <td className="py-3 px-4 text-xs text-[#8C9B8F] max-w-[220px] truncate">
+                    <td className="py-3 px-4 text-xs text-[#63636B] max-w-[220px] truncate">
                       {pay.description || '-'}
                     </td>
                     <td className="py-3 px-5 text-right whitespace-nowrap">
@@ -210,7 +210,7 @@ export function TransactionsView({
                             onOpenPaymentModal({ mode: 'edit', payment: pay })
                           }
                           aria-label="Edit transaksi"
-                          className="flex h-8 w-8 items-center justify-center rounded-md text-[#9AA89D] hover:bg-[#1B241D] hover:text-[#F4F7F4]"
+                          className="flex h-8 w-8 items-center justify-center rounded-md text-[#52525B] hover:bg-[#EAEAEF] hover:text-[#0A0A0B]"
                         >
                           <Pencil className="h-3.5 w-3.5" />
                         </button>
@@ -218,7 +218,7 @@ export function TransactionsView({
                           type="button"
                           onClick={() => setToDelete(pay)}
                           aria-label="Hapus transaksi"
-                          className="flex h-8 w-8 items-center justify-center rounded-md text-red-400 hover:bg-red-500/10"
+                          className="flex h-8 w-8 items-center justify-center rounded-md text-red-600 hover:bg-red-50"
                         >
                           <Trash2 className="h-3.5 w-3.5" />
                         </button>
@@ -235,38 +235,38 @@ export function TransactionsView({
             {payments.map((pay) => (
               <div
                 key={pay.id}
-                className="rounded-2xl border border-[#232E25] bg-[#111612] p-4 space-y-2.5"
+                className="rounded-2xl border border-[#E4E4E7] bg-white p-4 space-y-2.5"
               >
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0">
                     <button
                       type="button"
                       onClick={() => onOpenPerson(pay.personId)}
-                      className="text-[15px] font-semibold text-[#F4F7F4] truncate block text-left"
+                      className="text-[15px] font-semibold text-[#0A0A0B] truncate block text-left"
                     >
                       {pay.personName}
                     </button>
                     <button
                       type="button"
                       onClick={() => onOpenCategory(pay.categoryId)}
-                      className="mt-0.5 text-xs text-[#8C9B8F] truncate block text-left"
+                      className="mt-0.5 text-xs text-[#63636B] truncate block text-left"
                     >
                       {pay.categoryName} · {formatDateID(pay.paymentDate)}
                     </button>
                   </div>
                   <div className="text-right shrink-0">
-                    <div className="font-mono tabular-nums text-sm font-semibold text-[#7CFC00]">
+                    <div className="font-mono tabular-nums text-sm font-semibold text-emerald-700">
                       {formatRupiah(pay.amount)}
                     </div>
-                    <div className="text-[11px] text-[#8C9B8F]">
+                    <div className="text-[11px] text-[#63636B]">
                       {pay.paymentMethod}
                       {pay.isOverpayment ? ' · Lebih' : ''}
                     </div>
                   </div>
                 </div>
 
-                <div className="flex items-center justify-between gap-2 pt-2 border-t border-[#232E25]">
-                  <span className="text-xs text-[#9AA89D] truncate">
+                <div className="flex items-center justify-between gap-2 pt-2 border-t border-[#E4E4E7]">
+                  <span className="text-xs text-[#52525B] truncate">
                     {pay.description || 'Tanpa keterangan'}
                   </span>
                   <div className="flex items-center gap-0.5 -mr-1.5 shrink-0">
@@ -276,7 +276,7 @@ export function TransactionsView({
                         onOpenPaymentModal({ mode: 'edit', payment: pay })
                       }
                       aria-label="Edit transaksi"
-                      className="flex h-11 w-11 items-center justify-center rounded-xl text-[#9AA89D] active:bg-[#1B241D]"
+                      className="flex h-11 w-11 items-center justify-center rounded-xl text-[#52525B] active:bg-[#EAEAEF]"
                     >
                       <Pencil className="h-4 w-4" />
                     </button>
@@ -284,7 +284,7 @@ export function TransactionsView({
                       type="button"
                       onClick={() => setToDelete(pay)}
                       aria-label="Hapus transaksi"
-                      className="flex h-11 w-11 items-center justify-center rounded-xl text-red-400 active:bg-red-500/10"
+                      className="flex h-11 w-11 items-center justify-center rounded-xl text-red-600 active:bg-red-50"
                     >
                       <Trash2 className="h-4 w-4" />
                     </button>

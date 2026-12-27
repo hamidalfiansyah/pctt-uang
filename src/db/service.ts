@@ -94,7 +94,7 @@ export async function getSettings() {
       .limit(1);
     if (!row) {
       return {
-        organizationName: 'IURAN',
+        organizationName: 'Catatan Kas',
         updatedAt: new Date().toISOString(),
       };
     }
@@ -109,7 +109,7 @@ export async function getSettings() {
 
 export async function updateSettings(organizationName: string) {
   try {
-    const clean = organizationName.trim() || 'IURAN';
+    const clean = organizationName.trim() || 'Catatan Kas';
     const [row] = await db
       .insert(appSettings)
       .values({ id: 1, organizationName: clean, updatedAt: new Date() })

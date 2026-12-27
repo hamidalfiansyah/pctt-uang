@@ -192,7 +192,7 @@ function createEmptyDb(): StoredDatabase {
       payments: 1,
     },
     settings: {
-      organizationName: 'IURAN',
+      organizationName: 'Catatan Kas',
       updatedAt: new Date().toISOString(),
     },
     people: [],
@@ -235,8 +235,8 @@ function readDb(): StoredDatabase {
     const orgName =
       typeof parsed.settings?.organizationName === 'string' &&
       parsed.settings.organizationName.trim()
-        ? parsed.settings.organizationName.trim()
-        : 'IURAN';
+        ? (parsed.settings.organizationName.trim().toUpperCase() === 'IURAN' ? 'Catatan Kas' : parsed.settings.organizationName.trim())
+        : 'Catatan Kas';
     const updatedAt =
       typeof parsed.settings?.updatedAt === 'string' && parsed.settings.updatedAt
         ? parsed.settings.updatedAt
@@ -1400,7 +1400,7 @@ export function parseAndValidateBackupJson(rawText: string): BackupSummary {
   const checked = backupSchema.safeParse(parsedJson);
   if (!checked.success) {
     throw new LocalDataError(
-      'Struktur file cadangan tidak sesuai format IURAN. Pastikan memilih file cadangan asli.',
+      'Struktur file cadangan tidak sesuai format aplikasi. Pastikan memilih file cadangan asli.',
     );
   }
 

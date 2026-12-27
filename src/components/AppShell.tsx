@@ -12,6 +12,7 @@ import {
   X,
   MoreHorizontal,
 } from 'lucide-react';
+import { PWAInstallSection } from './PWAInstallButton';
 
 export type NavSection =
   | 'dashboard'
@@ -39,7 +40,7 @@ const NAV_ITEMS: {
 }[] = [
   { id: 'dashboard', label: 'Dashboard', shortLabel: 'Dashboard', icon: LayoutDashboard },
   { id: 'people', label: 'Data Peserta', shortLabel: 'Peserta', icon: Users },
-  { id: 'categories', label: 'Kategori Iuran', shortLabel: 'Kategori', icon: FolderKanban },
+  { id: 'categories', label: 'Kategori', shortLabel: 'Kategori', icon: FolderKanban },
   { id: 'transactions', label: 'Riwayat Transaksi', shortLabel: 'Riwayat', icon: ReceiptText },
   { id: 'reports', label: 'Laporan', shortLabel: 'Laporan', icon: FileSpreadsheet },
   { id: 'settings', label: 'Pengaturan', shortLabel: 'Pengaturan', icon: Settings },
@@ -74,15 +75,15 @@ export function AppShell({
   const isMoreActive = active === 'reports' || active === 'settings';
 
   return (
-    <div className="flex min-h-dvh bg-[#090C0A] text-[#F4F7F4]">
+    <div className="flex min-h-dvh bg-white text-[#0A0A0B]">
       {/* Desktop collapsible sidebar */}
       <aside
-        className={`hidden md:flex shrink-0 flex-col border-r border-[#232E25] bg-[#0D110E] transition-[width] duration-200 ease-out sticky top-0 h-screen ${
+        className={`hidden md:flex shrink-0 flex-col border-r border-[#E4E4E7] bg-[#F7F7F8] transition-[width] duration-200 ease-out sticky top-0 h-screen ${
           collapsed ? 'w-[72px]' : 'w-[248px]'
         }`}
       >
         <div
-          className={`flex h-16 items-center border-b border-[#232E25] ${
+          className={`flex h-16 items-center border-b border-[#E4E4E7] ${
             collapsed ? 'justify-center px-2' : 'justify-between px-5'
           }`}
         >
@@ -91,7 +92,7 @@ export function AppShell({
             onClick={() => handleSelect('dashboard')}
             className="flex items-center gap-2.5 overflow-hidden text-left"
           >
-            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#7CFC00] text-[#090C0A]">
+            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#0A0A0B] text-white">
               <svg viewBox="0 0 24 24" className="h-4.5 w-4.5" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M4 19h16" />
                 <path d="M7 15v-4" />
@@ -101,10 +102,7 @@ export function AppShell({
             </div>
             {!collapsed ? (
               <div className="min-w-0">
-                <div className="font-display text-sm font-bold tracking-tight text-[#F4F7F4] truncate">
-                  IURAN
-                </div>
-                <div className="text-[11px] text-[#8C9B8F] truncate">
+                <div className="font-display text-sm font-bold tracking-tight text-[#0A0A0B] truncate">
                   {organizationName}
                 </div>
               </div>
@@ -126,8 +124,8 @@ export function AppShell({
                   collapsed ? 'justify-center px-0' : ''
                 } ${
                   isActive
-                    ? 'bg-[#7CFC00]/12 text-[#7CFC00]'
-                    : 'text-[#9AA89D] hover:bg-[#161D17] hover:text-[#F4F7F4]'
+                    ? 'bg-[#0A0A0B]/[0.07] text-[#0A0A0B]'
+                    : 'text-[#52525B] hover:bg-[#F4F4F5] hover:text-[#0A0A0B]'
                 }`}
               >
                 <Icon className="h-4.5 w-4.5 shrink-0" />
@@ -137,11 +135,11 @@ export function AppShell({
           })}
         </nav>
 
-        <div className="border-t border-[#232E25] p-3">
+        <div className="border-t border-[#E4E4E7] p-3">
           <button
             type="button"
             onClick={() => setCollapsed((v) => !v)}
-            className={`flex w-full min-h-[38px] items-center gap-3 rounded-lg px-3 py-2 text-xs font-medium text-[#8C9B8F] transition-colors hover:bg-[#161D17] hover:text-[#F4F7F4] ${
+            className={`flex w-full min-h-[38px] items-center gap-3 rounded-lg px-3 py-2 text-xs font-medium text-[#63636B] transition-colors hover:bg-[#F4F4F5] hover:text-[#0A0A0B] ${
               collapsed ? 'justify-center px-0' : ''
             }`}
             aria-label={collapsed ? 'Perluas sidebar' : 'Lipat sidebar'}
@@ -162,13 +160,13 @@ export function AppShell({
       {mobileDrawerOpen ? (
         <div className="fixed inset-0 z-50 md:hidden flex">
           <div
-            className="absolute inset-0 bg-black/75 backdrop-blur-xs"
+            className="absolute inset-0 bg-black/40 backdrop-blur-xs"
             onClick={() => setMobileDrawerOpen(false)}
           />
-          <aside className="relative z-10 flex w-[280px] max-w-[82vw] flex-col border-r border-[#232E25] bg-[#0D110E] pt-safe pb-safe">
-            <div className="flex h-13 items-center justify-between border-b border-[#232E25] px-4">
+          <aside className="relative z-10 flex w-[280px] max-w-[82vw] flex-col border-r border-[#E4E4E7] bg-[#F7F7F8] pt-safe pb-safe">
+            <div className="flex h-13 items-center justify-between border-b border-[#E4E4E7] px-4">
               <div className="flex items-center gap-2.5 min-w-0">
-                <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-[#7CFC00] text-[#090C0A]">
+                <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-[#0A0A0B] text-white">
                   <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                     <path d="M4 19h16" />
                     <path d="M7 15v-4" />
@@ -177,10 +175,7 @@ export function AppShell({
                   </svg>
                 </div>
                 <div className="min-w-0">
-                  <div className="font-display text-sm font-bold text-[#F4F7F4] truncate">
-                    IURAN
-                  </div>
-                  <div className="text-[11px] text-[#8C9B8F] truncate">
+                  <div className="font-display text-sm font-bold text-[#0A0A0B] truncate">
                     {organizationName}
                   </div>
                 </div>
@@ -189,7 +184,7 @@ export function AppShell({
                 type="button"
                 onClick={() => setMobileDrawerOpen(false)}
                 aria-label="Tutup menu"
-                className="flex h-11 w-11 -mr-1.5 items-center justify-center rounded-lg text-[#9AA89D] active:bg-[#161D17] hover:bg-[#161D17] hover:text-[#F4F7F4]"
+                className="flex h-11 w-11 -mr-1.5 items-center justify-center rounded-lg text-[#52525B] active:bg-[#F4F4F5] hover:bg-[#F4F4F5] hover:text-[#0A0A0B]"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -207,8 +202,8 @@ export function AppShell({
                     onClick={() => handleSelect(item.id)}
                     className={`flex w-full min-h-[48px] items-center gap-3 rounded-xl px-3.5 py-2.5 text-[15px] font-medium transition-colors ${
                       isActive
-                        ? 'bg-[#7CFC00]/12 text-[#7CFC00]'
-                        : 'text-[#CBD4CD] active:bg-[#161D17] hover:bg-[#161D17]'
+                        ? 'bg-[#0A0A0B]/[0.07] text-[#0A0A0B]'
+                        : 'text-[#27272A] active:bg-[#F4F4F5] hover:bg-[#F4F4F5]'
                     }`}
                   >
                     <Icon className="h-5 w-5 shrink-0" />
@@ -218,7 +213,7 @@ export function AppShell({
               })}
             </nav>
 
-            <div className="border-t border-[#232E25] px-4 py-3 text-xs text-[#8C9B8F]">
+            <div className="border-t border-[#E4E4E7] px-4 py-3 text-xs text-[#63636B]">
               Data tersimpan di perangkat ini
             </div>
           </aside>
@@ -229,12 +224,12 @@ export function AppShell({
       {moreSheetOpen ? (
         <div className="fixed inset-0 z-50 md:hidden flex items-end">
           <div
-            className="absolute inset-0 bg-black/70 backdrop-blur-xs"
+            className="absolute inset-0 bg-black/35 backdrop-blur-xs"
             onClick={() => setMoreSheetOpen(false)}
           />
-          <div className="relative z-10 w-full rounded-t-3xl border-t border-[#232E25] bg-[#111612] px-4 pt-2.5 pb-5 animate-sheet-up pb-safe">
-            <div className="mx-auto mb-3 h-1 w-10 rounded-full bg-[#2F3E32]" />
-            <div className="mb-2 px-2 text-xs font-medium text-[#8C9B8F]">
+          <div className="relative z-10 w-full rounded-t-3xl border-t border-[#E4E4E7] bg-white px-4 pt-2.5 pb-5 animate-sheet-up pb-safe">
+            <div className="mx-auto mb-3 h-1 w-10 rounded-full bg-[#D4D4D8]" />
+            <div className="mb-2 px-2 text-xs font-medium text-[#63636B]">
               Menu Lainnya
             </div>
             <div className="space-y-1.5">
@@ -244,14 +239,14 @@ export function AppShell({
                 onClick={() => handleSelect('reports')}
                 className={`flex w-full min-h-[52px] items-center gap-3.5 rounded-xl px-3.5 text-[15px] font-medium transition-colors ${
                   active === 'reports'
-                    ? 'bg-[#7CFC00]/12 text-[#7CFC00]'
-                    : 'text-[#F4F7F4] active:bg-[#1B241D] hover:bg-[#1B241D]'
+                    ? 'bg-[#0A0A0B]/[0.07] text-[#0A0A0B]'
+                    : 'text-[#0A0A0B] active:bg-[#EAEAEF] hover:bg-[#EAEAEF]'
                 }`}
               >
                 <FileSpreadsheet className="h-5 w-5 shrink-0" />
                 <div className="min-w-0 text-left">
                   <div className="leading-tight">Laporan & Ekspor</div>
-                  <div className="text-[11px] font-normal text-[#8C9B8F]">
+                  <div className="text-[11px] font-normal text-[#63636B]">
                     Unduh ringkasan Excel dan PDF
                   </div>
                 </div>
@@ -262,20 +257,21 @@ export function AppShell({
                 onClick={() => handleSelect('settings')}
                 className={`flex w-full min-h-[52px] items-center gap-3.5 rounded-xl px-3.5 text-[15px] font-medium transition-colors ${
                   active === 'settings'
-                    ? 'bg-[#7CFC00]/12 text-[#7CFC00]'
-                    : 'text-[#F4F7F4] active:bg-[#1B241D] hover:bg-[#1B241D]'
+                    ? 'bg-[#0A0A0B]/[0.07] text-[#0A0A0B]'
+                    : 'text-[#0A0A0B] active:bg-[#EAEAEF] hover:bg-[#EAEAEF]'
                 }`}
               >
                 <Settings className="h-5 w-5 shrink-0" />
                 <div className="min-w-0 text-left">
                   <div className="leading-tight">Pengaturan</div>
-                  <div className="text-[11px] font-normal text-[#8C9B8F]">
+                  <div className="text-[11px] font-normal text-[#63636B]">
                     Nama grup, cadangan file, dan reset data
                   </div>
                 </div>
               </button>
+              <PWAInstallSection variant="menu-item" />
             </div>
-            <div className="mt-3 border-t border-[#232E25] pt-3 px-2 text-center text-[11px] text-[#8C9B8F]">
+            <div className="mt-3 border-t border-[#E4E4E7] pt-3 px-2 text-center text-[11px] text-[#63636B]">
               {organizationName} · Data tersimpan di perangkat ini
             </div>
           </div>
@@ -285,23 +281,23 @@ export function AppShell({
       {/* Main viewport */}
       <div className="flex min-w-0 flex-1 flex-col">
         {/* Compact sticky top header bar (mobile h-12 to keep sticky chrome <= 15%) */}
-        <header className="sticky top-0 z-30 pt-safe border-b border-[#232E25] bg-[#090C0A]/92 backdrop-blur-md">
+        <header className="sticky top-0 z-30 pt-safe border-b border-[#E4E4E7] bg-white/92 backdrop-blur-md">
           <div className="flex h-12 md:h-16 items-center justify-between gap-3 px-3 md:px-8">
             <div className="flex min-w-0 items-center gap-2 md:gap-3">
               <button
                 type="button"
                 onClick={() => setMobileDrawerOpen(true)}
                 aria-label="Buka menu navigasi"
-                className="flex md:hidden h-11 w-11 -ml-1.5 shrink-0 items-center justify-center rounded-lg text-[#CBD4CD] active:bg-[#161D17] hover:bg-[#161D17] hover:text-[#F4F7F4]"
+                className="flex md:hidden h-11 w-11 -ml-1.5 shrink-0 items-center justify-center rounded-lg text-[#27272A] active:bg-[#F4F4F5] hover:bg-[#F4F4F5] hover:text-[#0A0A0B]"
               >
                 <Menu className="h-5 w-5" />
               </button>
               <div className="min-w-0">
-                <h1 className="font-display text-[15px] md:text-lg font-semibold tracking-tight text-[#F4F7F4] truncate leading-tight">
+                <h1 className="font-display text-[15px] md:text-lg font-semibold tracking-tight text-[#0A0A0B] truncate leading-tight">
                   {pageTitle}
                 </h1>
                 {pageSubtitle ? (
-                  <p className="hidden sm:block text-xs text-[#8C9B8F] truncate">
+                  <p className="hidden sm:block text-xs text-[#63636B] truncate">
                     {pageSubtitle}
                   </p>
                 ) : null}
@@ -323,7 +319,7 @@ export function AppShell({
       {/* Fixed mobile bottom navigation bar (56px height + safe-area) */}
       <nav
         aria-label="Navigasi bawah seluler"
-        className="fixed bottom-0 left-0 right-0 z-40 md:hidden border-t border-[#232E25] bg-[#0D110E]/95 backdrop-blur-md pb-safe"
+        className="fixed bottom-0 left-0 right-0 z-40 md:hidden border-t border-[#E4E4E7] bg-white/95 backdrop-blur-md pb-safe"
       >
         <div className="grid grid-cols-5 h-[56px] items-stretch">
           {MOBILE_PRIMARY_IDS.map((id) => {
@@ -336,14 +332,14 @@ export function AppShell({
                 type="button"
                 aria-current={isActive ? 'page' : undefined}
                 onClick={() => handleSelect(id)}
-                className={`relative flex flex-col items-center justify-center gap-1 min-h-[44px] transition-colors active:bg-[#161D17]/80 ${
-                  isActive ? 'text-[#7CFC00]' : 'text-[#8C9B8F]'
+                className={`relative flex flex-col items-center justify-center gap-1 min-h-[44px] transition-colors active:bg-[#F4F4F5] ${
+                  isActive ? 'text-[#0A0A0B]' : 'text-[#63636B]'
                 }`}
               >
                 {isActive ? (
                   <span
                     aria-hidden="true"
-                    className="absolute top-0 left-1/2 -translate-x-1/2 h-[2px] w-7 rounded-b-full bg-[#7CFC00]"
+                    className="absolute top-0 left-1/2 -translate-x-1/2 h-[2px] w-7 rounded-b-full bg-[#0A0A0B]"
                   />
                 ) : null}
                 <Icon className="h-[19px] w-[19px] shrink-0" />
@@ -356,14 +352,14 @@ export function AppShell({
           <button
             type="button"
             onClick={() => setMoreSheetOpen(true)}
-            className={`relative flex flex-col items-center justify-center gap-1 min-h-[44px] transition-colors active:bg-[#161D17]/80 ${
-              isMoreActive ? 'text-[#7CFC00]' : 'text-[#8C9B8F]'
+            className={`relative flex flex-col items-center justify-center gap-1 min-h-[44px] transition-colors active:bg-[#F4F4F5] ${
+              isMoreActive ? 'text-[#0A0A0B]' : 'text-[#63636B]'
             }`}
           >
             {isMoreActive ? (
               <span
                 aria-hidden="true"
-                className="absolute top-0 left-1/2 -translate-x-1/2 h-[2px] w-7 rounded-b-full bg-[#7CFC00]"
+                className="absolute top-0 left-1/2 -translate-x-1/2 h-[2px] w-7 rounded-b-full bg-[#0A0A0B]"
               />
             ) : null}
             <MoreHorizontal className="h-[19px] w-[19px] shrink-0" />

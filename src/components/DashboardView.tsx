@@ -22,9 +22,9 @@ interface DashboardViewProps {
 }
 
 const CHART_COLORS = {
-  paid: '#7CFC00',
-  partial: '#F59E0B',
-  unpaid: '#39483C',
+  paid: '#059669',
+  partial: '#D97706',
+  unpaid: '#D4D4D8',
 };
 
 export function DashboardView({
@@ -56,13 +56,13 @@ export function DashboardView({
           {Array.from({ length: 8 }).map((_, i) => (
             <div
               key={i}
-              className="h-24 rounded-xl border border-[#232E25] bg-[#111612] animate-pulse"
+              className="h-24 rounded-xl border border-[#E4E4E7] bg-white animate-pulse"
             />
           ))}
         </div>
         <div className="grid grid-cols-1 lg:grid-cols-5 gap-4">
-          <div className="lg:col-span-2 h-80 rounded-xl border border-[#232E25] bg-[#111612] animate-pulse" />
-          <div className="lg:col-span-3 h-80 rounded-xl border border-[#232E25] bg-[#111612] animate-pulse" />
+          <div className="lg:col-span-2 h-80 rounded-xl border border-[#E4E4E7] bg-white animate-pulse" />
+          <div className="lg:col-span-3 h-80 rounded-xl border border-[#E4E4E7] bg-white animate-pulse" />
         </div>
       </div>
     );
@@ -85,9 +85,9 @@ export function DashboardView({
     <div className="space-y-4 sm:space-y-6 animate-fade-up">
       {/* Category filter bar */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3">
-        <div className="text-xs sm:text-sm text-[#9AA89D]">
+        <div className="text-xs sm:text-sm text-[#52525B]">
           {selectedCategoryId === 'all'
-            ? 'Ringkasan gabungan seluruh kategori iuran.'
+            ? 'Ringkasan gabungan seluruh kategori.'
             : `Menampilkan ringkasan kategori ${
                 categories.find((c) => String(c.id) === selectedCategoryId)?.name ?? ''
               }.`}
@@ -95,16 +95,16 @@ export function DashboardView({
         <div className="flex items-center gap-2 sm:shrink-0">
           <label
             htmlFor="dashboard-category-filter"
-            className="hidden sm:inline text-xs text-[#8C9B8F] whitespace-nowrap"
+            className="hidden sm:inline text-xs text-[#63636B] whitespace-nowrap"
           >
             Filter Kategori
           </label>
           <select
             id="dashboard-category-filter"
-            aria-label="Filter kategori iuran"
+            aria-label="Filter kategori"
             value={selectedCategoryId}
             onChange={(e) => setSelectedCategoryId(e.target.value)}
-            className="w-full sm:w-auto min-h-[44px] sm:min-h-[40px] rounded-xl sm:rounded-lg border border-[#232E25] bg-[#111612] px-3 text-base sm:text-sm text-[#F4F7F4] outline-none focus:border-[#7CFC00]"
+            className="w-full sm:w-auto min-h-[44px] sm:min-h-[40px] rounded-xl sm:rounded-lg border border-[#E4E4E7] bg-white px-3 text-base sm:text-sm text-[#0A0A0B] outline-none focus:border-[#0A0A0B]"
           >
             <option value="all">Semua Kategori</option>
             {categories.map((cat) => (
@@ -118,26 +118,26 @@ export function DashboardView({
       </div>
 
       {isBrandEmpty ? (
-        <div className="rounded-2xl sm:rounded-xl border border-[#232E25] bg-[#111612] p-6 sm:p-8 md:p-10 text-center">
-          <h2 className="font-display text-lg sm:text-xl font-semibold text-[#F4F7F4]">
-            Mulai Catat Iuran Pertama Anda
+        <div className="rounded-2xl sm:rounded-xl border border-[#E4E4E7] bg-white p-6 sm:p-8 md:p-10 text-center">
+          <h2 className="font-display text-lg sm:text-xl font-semibold text-[#0A0A0B]">
+            Mulai Catat Pembayaran Pertama Anda
           </h2>
-          <p className="mx-auto mt-2 max-w-md text-xs sm:text-sm leading-relaxed text-[#9AA89D]">
-            Data Anda tersimpan langsung di perangkat ini tanpa perlu login. Buat kategori iuran dan tambahkan data peserta untuk mulai menetapkan target serta mencatat pembayaran.
+          <p className="mx-auto mt-2 max-w-md text-xs sm:text-sm leading-relaxed text-[#52525B]">
+            Data Anda tersimpan langsung di perangkat ini tanpa perlu login. Buat kategori dan tambahkan data peserta untuk mulai menetapkan target serta mencatat pembayaran.
           </p>
           <div className="mt-5 flex flex-col sm:flex-row items-center justify-center gap-2.5 sm:gap-3">
             <button
               type="button"
               onClick={() => onNavigate('categories')}
-              className="flex w-full sm:w-auto min-h-[46px] sm:min-h-[44px] items-center justify-center gap-2 rounded-xl sm:rounded-lg bg-[#7CFC00] px-5 text-sm font-semibold text-[#090C0A] active:bg-[#6EE000] hover:bg-[#6EE000]"
+              className="flex w-full sm:w-auto min-h-[46px] sm:min-h-[44px] items-center justify-center gap-2 rounded-xl sm:rounded-lg bg-[#0A0A0B] px-5 text-sm font-semibold text-white active:bg-[#27272A] hover:bg-[#27272A]"
             >
               <FolderPlus className="h-4 w-4" />
-              <span>Buat Kategori Iuran</span>
+              <span>Buat Kategori</span>
             </button>
             <button
               type="button"
               onClick={() => onNavigate('people')}
-              className="flex w-full sm:w-auto min-h-[46px] sm:min-h-[44px] items-center justify-center gap-2 rounded-xl sm:rounded-lg border border-[#232E25] bg-[#161D17] px-5 text-sm font-medium text-[#F4F7F4] active:bg-[#1B241D] hover:bg-[#1B241D]"
+              className="flex w-full sm:w-auto min-h-[46px] sm:min-h-[44px] items-center justify-center gap-2 rounded-xl sm:rounded-lg border border-[#E4E4E7] bg-[#F4F4F5] px-5 text-sm font-medium text-[#0A0A0B] active:bg-[#EAEAEF] hover:bg-[#EAEAEF]"
             >
               <UserPlus className="h-4 w-4" />
               <span>Tambah Peserta</span>
@@ -150,22 +150,22 @@ export function DashboardView({
       <section aria-label="Ringkasan statistik">
         {/* Mobile layout (< lg) */}
         <div className="lg:hidden space-y-2.5">
-          <div className="rounded-2xl border border-[#232E25] bg-[#111612] p-4 space-y-3.5">
+          <div className="rounded-2xl border border-[#E4E4E7] bg-white p-4 space-y-3.5">
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0">
-                <div className="text-xs text-[#9AA89D]">Total Terkumpul</div>
-                <div className="mt-1 font-mono tabular-nums text-2xl font-bold tracking-tight text-[#7CFC00] truncate">
+                <div className="text-xs text-[#52525B]">Total Terkumpul</div>
+                <div className="mt-1 font-mono tabular-nums text-2xl font-bold tracking-tight text-emerald-700 truncate">
                   {formatRupiah(summary.totalCollected)}
                 </div>
                 {summary.totalOverpayment > 0 ? (
-                  <div className="mt-0.5 text-[11px] text-[#8C9B8F]">
+                  <div className="mt-0.5 text-[11px] text-[#63636B]">
                     Termasuk lebih bayar {formatRupiah(summary.totalOverpayment)}
                   </div>
                 ) : null}
               </div>
               <div className="text-right shrink-0">
-                <div className="text-[11px] text-[#8C9B8F]">Progres</div>
-                <div className="mt-0.5 font-mono tabular-nums text-base font-semibold text-[#F4F7F4]">
+                <div className="text-[11px] text-[#63636B]">Progres</div>
+                <div className="mt-0.5 font-mono tabular-nums text-base font-semibold text-[#0A0A0B]">
                   {summary.progress}%
                 </div>
               </div>
@@ -184,16 +184,16 @@ export function DashboardView({
               heightClass="h-2"
             />
 
-            <div className="grid grid-cols-2 gap-3 border-t border-[#232E25] pt-3">
+            <div className="grid grid-cols-2 gap-3 border-t border-[#E4E4E7] pt-3">
               <div className="min-w-0">
-                <div className="text-[11px] text-[#8C9B8F]">Total Target</div>
-                <div className="mt-0.5 font-mono tabular-nums text-sm font-semibold text-[#F4F7F4] truncate">
+                <div className="text-[11px] text-[#63636B]">Total Target</div>
+                <div className="mt-0.5 font-mono tabular-nums text-sm font-semibold text-[#0A0A0B] truncate">
                   {formatRupiah(summary.totalTarget)}
                 </div>
               </div>
               <div className="min-w-0 text-right">
-                <div className="text-[11px] text-[#8C9B8F]">Kekurangan</div>
-                <div className="mt-0.5 font-mono tabular-nums text-sm font-semibold text-amber-400 truncate">
+                <div className="text-[11px] text-[#63636B]">Kekurangan</div>
+                <div className="mt-0.5 font-mono tabular-nums text-sm font-semibold text-amber-700 truncate">
                   {formatRupiah(summary.totalRemaining)}
                 </div>
               </div>
@@ -201,42 +201,42 @@ export function DashboardView({
           </div>
 
           <div className="grid grid-cols-2 gap-2.5">
-            <div className="rounded-2xl border border-[#232E25] bg-[#111612] p-3.5">
-              <div className="text-[11px] text-[#9AA89D]">Kategori Aktif</div>
-              <div className="mt-1 font-mono tabular-nums text-xl font-semibold text-[#F4F7F4]">
+            <div className="rounded-2xl border border-[#E4E4E7] bg-white p-3.5">
+              <div className="text-[11px] text-[#52525B]">Kategori Aktif</div>
+              <div className="mt-1 font-mono tabular-nums text-xl font-semibold text-[#0A0A0B]">
                 {summary.activeCategoriesCount}
               </div>
-              <div className="mt-0.5 text-[11px] text-[#8C9B8F]">
+              <div className="mt-0.5 text-[11px] text-[#63636B]">
                 Dari {categories.length} kategori
               </div>
             </div>
-            <div className="rounded-2xl border border-[#232E25] bg-[#111612] p-3.5">
-              <div className="text-[11px] text-[#9AA89D]">Total Peserta</div>
-              <div className="mt-1 font-mono tabular-nums text-xl font-semibold text-[#F4F7F4]">
+            <div className="rounded-2xl border border-[#E4E4E7] bg-white p-3.5">
+              <div className="text-[11px] text-[#52525B]">Total Peserta</div>
+              <div className="mt-1 font-mono tabular-nums text-xl font-semibold text-[#0A0A0B]">
                 {summary.totalPeople}
               </div>
-              <div className="mt-0.5 text-[11px] text-[#8C9B8F]">
+              <div className="mt-0.5 text-[11px] text-[#63636B]">
                 {selectedCategoryId === 'all' ? 'Terdaftar' : 'Kategori ini'}
               </div>
             </div>
           </div>
 
-          <div className="grid grid-cols-3 rounded-2xl border border-[#232E25] bg-[#111612] py-3 px-2 text-center">
+          <div className="grid grid-cols-3 rounded-2xl border border-[#E4E4E7] bg-white py-3 px-2 text-center">
             <div>
-              <div className="text-[11px] font-medium text-[#7CFC00]">Lunas</div>
-              <div className="mt-0.5 font-mono tabular-nums text-lg font-semibold text-[#F4F7F4]">
+              <div className="text-[11px] font-medium text-emerald-700">Lunas</div>
+              <div className="mt-0.5 font-mono tabular-nums text-lg font-semibold text-[#0A0A0B]">
                 {summary.paidCount}
               </div>
             </div>
-            <div className="border-x border-[#232E25]">
-              <div className="text-[11px] font-medium text-amber-400">Belum Lunas</div>
-              <div className="mt-0.5 font-mono tabular-nums text-lg font-semibold text-[#F4F7F4]">
+            <div className="border-x border-[#E4E4E7]">
+              <div className="text-[11px] font-medium text-amber-700">Belum Lunas</div>
+              <div className="mt-0.5 font-mono tabular-nums text-lg font-semibold text-[#0A0A0B]">
                 {summary.partialCount}
               </div>
             </div>
             <div>
-              <div className="text-[11px] font-medium text-[#9AA89D]">Belum Bayar</div>
-              <div className="mt-0.5 font-mono tabular-nums text-lg font-semibold text-[#F4F7F4]">
+              <div className="text-[11px] font-medium text-[#52525B]">Belum Bayar</div>
+              <div className="mt-0.5 font-mono tabular-nums text-lg font-semibold text-[#0A0A0B]">
                 {summary.unpaidCount}
               </div>
             </div>
@@ -245,88 +245,88 @@ export function DashboardView({
 
         {/* Desktop 4x2 grid (>= lg) */}
         <div className="hidden lg:grid lg:grid-cols-4 gap-3.5">
-          <div className="rounded-xl border border-[#232E25] bg-[#111612] p-5">
-            <div className="text-xs text-[#9AA89D]">Total Target Iuran</div>
-            <div className="mt-2 font-mono tabular-nums text-xl font-semibold text-[#F4F7F4] truncate">
+          <div className="rounded-xl border border-[#E4E4E7] bg-white p-5">
+            <div className="text-xs text-[#52525B]">Total Target</div>
+            <div className="mt-2 font-mono tabular-nums text-xl font-semibold text-[#0A0A0B] truncate">
               {formatRupiah(summary.totalTarget)}
             </div>
-            <div className="mt-1.5 text-[11px] text-[#8C9B8F]">
+            <div className="mt-1.5 text-[11px] text-[#63636B]">
               Progres terkumpul {summary.progress}%
             </div>
           </div>
 
-          <div className="rounded-xl border border-[#232E25] bg-[#111612] p-5">
-            <div className="text-xs text-[#9AA89D]">Total Terkumpul</div>
-            <div className="mt-2 font-mono tabular-nums text-xl font-semibold text-[#7CFC00] truncate">
+          <div className="rounded-xl border border-[#E4E4E7] bg-white p-5">
+            <div className="text-xs text-[#52525B]">Total Terkumpul</div>
+            <div className="mt-2 font-mono tabular-nums text-xl font-semibold text-emerald-700 truncate">
               {formatRupiah(summary.totalCollected)}
             </div>
-            <div className="mt-1.5 text-[11px] text-[#8C9B8F]">
+            <div className="mt-1.5 text-[11px] text-[#63636B]">
               {summary.totalOverpayment > 0
                 ? `Termasuk lebih bayar ${formatRupiah(summary.totalOverpayment)}`
                 : 'Akumulasi seluruh pembayaran'}
             </div>
           </div>
 
-          <div className="rounded-xl border border-[#232E25] bg-[#111612] p-5">
-            <div className="text-xs text-[#9AA89D]">Total Kekurangan</div>
-            <div className="mt-2 font-mono tabular-nums text-xl font-semibold text-amber-400 truncate">
+          <div className="rounded-xl border border-[#E4E4E7] bg-white p-5">
+            <div className="text-xs text-[#52525B]">Total Kekurangan</div>
+            <div className="mt-2 font-mono tabular-nums text-xl font-semibold text-amber-700 truncate">
               {formatRupiah(summary.totalRemaining)}
             </div>
-            <div className="mt-1.5 text-[11px] text-[#8C9B8F]">
+            <div className="mt-1.5 text-[11px] text-[#63636B]">
               Sisa tagihan belum lunas
             </div>
           </div>
 
-          <div className="rounded-xl border border-[#232E25] bg-[#111612] p-5">
-            <div className="text-xs text-[#9AA89D]">Kategori Iuran Aktif</div>
-            <div className="mt-2 font-mono tabular-nums text-xl font-semibold text-[#F4F7F4]">
+          <div className="rounded-xl border border-[#E4E4E7] bg-white p-5">
+            <div className="text-xs text-[#52525B]">Kategori Aktif</div>
+            <div className="mt-2 font-mono tabular-nums text-xl font-semibold text-[#0A0A0B]">
               {summary.activeCategoriesCount}
             </div>
-            <div className="mt-1.5 text-[11px] text-[#8C9B8F]">
+            <div className="mt-1.5 text-[11px] text-[#63636B]">
               Dari {categories.length} total kategori
             </div>
           </div>
 
-          <div className="rounded-xl border border-[#232E25] bg-[#111612] p-5">
-            <div className="text-xs text-[#9AA89D]">Total Peserta</div>
-            <div className="mt-2 font-mono tabular-nums text-xl font-semibold text-[#F4F7F4]">
+          <div className="rounded-xl border border-[#E4E4E7] bg-white p-5">
+            <div className="text-xs text-[#52525B]">Total Peserta</div>
+            <div className="mt-2 font-mono tabular-nums text-xl font-semibold text-[#0A0A0B]">
               {summary.totalPeople}
             </div>
-            <div className="mt-1.5 text-[11px] text-[#8C9B8F]">
+            <div className="mt-1.5 text-[11px] text-[#63636B]">
               {selectedCategoryId === 'all' ? 'Peserta terdaftar' : 'Peserta kategori ini'}
             </div>
           </div>
 
-          <div className="rounded-xl border border-[#232E25] bg-[#111612] p-5">
-            <div className="text-xs text-[#9AA89D]">Peserta Lunas</div>
-            <div className="mt-2 font-mono tabular-nums text-xl font-semibold text-[#7CFC00]">
+          <div className="rounded-xl border border-[#E4E4E7] bg-white p-5">
+            <div className="text-xs text-[#52525B]">Peserta Lunas</div>
+            <div className="mt-2 font-mono tabular-nums text-xl font-semibold text-emerald-700">
               {summary.paidCount}
             </div>
-            <div className="mt-1.5 text-[11px] text-[#8C9B8F]">
+            <div className="mt-1.5 text-[11px] text-[#63636B]">
               {totalChart > 0
                 ? `${Math.round((summary.paidCount / totalChart) * 100)}% dari peserta`
                 : '0% dari peserta'}
             </div>
           </div>
 
-          <div className="rounded-xl border border-[#232E25] bg-[#111612] p-5">
-            <div className="text-xs text-[#9AA89D]">Peserta Belum Lunas</div>
-            <div className="mt-2 font-mono tabular-nums text-xl font-semibold text-amber-400">
+          <div className="rounded-xl border border-[#E4E4E7] bg-white p-5">
+            <div className="text-xs text-[#52525B]">Peserta Belum Lunas</div>
+            <div className="mt-2 font-mono tabular-nums text-xl font-semibold text-amber-700">
               {summary.partialCount}
             </div>
-            <div className="mt-1.5 text-[11px] text-[#8C9B8F]">
+            <div className="mt-1.5 text-[11px] text-[#63636B]">
               {totalChart > 0
                 ? `${Math.round((summary.partialCount / totalChart) * 100)}% sudah mencicil`
                 : '0% sudah mencicil'}
             </div>
           </div>
 
-          <div className="rounded-xl border border-[#232E25] bg-[#111612] p-5">
-            <div className="text-xs text-[#9AA89D]">Peserta Belum Bayar</div>
-            <div className="mt-2 font-mono tabular-nums text-xl font-semibold text-[#CBD4CD]">
+          <div className="rounded-xl border border-[#E4E4E7] bg-white p-5">
+            <div className="text-xs text-[#52525B]">Peserta Belum Bayar</div>
+            <div className="mt-2 font-mono tabular-nums text-xl font-semibold text-[#27272A]">
               {summary.unpaidCount}
             </div>
-            <div className="mt-1.5 text-[11px] text-[#8C9B8F]">
+            <div className="mt-1.5 text-[11px] text-[#63636B]">
               {totalChart > 0
                 ? `${Math.round((summary.unpaidCount / totalChart) * 100)}% belum ada setoran`
                 : '0% belum ada setoran'}
@@ -337,20 +337,20 @@ export function DashboardView({
 
       {/* Chart + Categories Progress */}
       <div className="grid grid-cols-1 lg:grid-cols-5 gap-3.5 sm:gap-4">
-        <section className="lg:col-span-2 rounded-2xl sm:rounded-xl border border-[#232E25] bg-[#111612] p-4 sm:p-5 flex flex-col">
+        <section className="lg:col-span-2 rounded-2xl sm:rounded-xl border border-[#E4E4E7] bg-white p-4 sm:p-5 flex flex-col">
           <div className="flex items-start justify-between gap-2">
             <div>
-              <h2 className="font-display text-sm font-semibold text-[#F4F7F4]">
+              <h2 className="font-display text-sm font-semibold text-[#0A0A0B]">
                 Persentase Pelunasan Peserta
               </h2>
-              <p className="mt-0.5 text-xs text-[#8C9B8F]">
+              <p className="mt-0.5 text-xs text-[#63636B]">
                 Lunas, belum lunas, dan belum membayar
               </p>
             </div>
           </div>
 
           {totalChart === 0 ? (
-            <div className="flex flex-1 min-h-[180px] sm:min-h-[220px] items-center justify-center text-xs text-[#8C9B8F]">
+            <div className="flex flex-1 min-h-[180px] sm:min-h-[220px] items-center justify-center text-xs text-[#63636B]">
               Belum ada peserta untuk ditampilkan.
             </div>
           ) : (
@@ -380,42 +380,43 @@ export function DashboardView({
                         return [`${num} peserta (${pct}%)`, String(name ?? '')];
                       }}
                       contentStyle={{
-                        backgroundColor: '#161D17',
-                        borderColor: '#2F3E32',
-                        borderRadius: '8px',
+                        backgroundColor: '#FFFFFF',
+                        borderColor: '#E4E4E7',
+                        borderRadius: '10px',
                         fontSize: '12px',
-                        color: '#F4F7F4',
+                        color: '#0A0A0B',
+                        boxShadow: '0 8px 24px -4px rgba(0, 0, 0, 0.08)',
                       }}
-                      itemStyle={{ color: '#F4F7F4' }}
+                      itemStyle={{ color: '#0A0A0B' }}
                     />
                   </PieChart>
                 </ResponsiveContainer>
                 <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
-                  <span className="font-mono tabular-nums text-2xl font-bold text-[#F4F7F4]">
+                  <span className="font-mono tabular-nums text-2xl font-bold text-[#0A0A0B]">
                     {totalChart > 0
                       ? `${Math.round((summary.paidCount / totalChart) * 100)}%`
                       : '0%'}
                   </span>
-                  <span className="text-[11px] text-[#8C9B8F]">Lunas</span>
+                  <span className="text-[11px] text-[#63636B]">Lunas</span>
                 </div>
               </div>
 
-              <div className="mt-2 sm:mt-3 grid w-full grid-cols-3 gap-2 border-t border-[#232E25] pt-3 text-center">
+              <div className="mt-2 sm:mt-3 grid w-full grid-cols-3 gap-2 border-t border-[#E4E4E7] pt-3 text-center">
                 <div>
-                  <div className="text-[11px] text-[#7CFC00] font-medium">Lunas</div>
-                  <div className="mt-0.5 font-mono tabular-nums text-sm font-semibold text-[#F4F7F4]">
+                  <div className="text-[11px] text-emerald-700 font-medium">Lunas</div>
+                  <div className="mt-0.5 font-mono tabular-nums text-sm font-semibold text-[#0A0A0B]">
                     {summary.paidCount}
                   </div>
                 </div>
-                <div className="border-x border-[#232E25]">
-                  <div className="text-[11px] text-amber-400 font-medium">Belum Lunas</div>
-                  <div className="mt-0.5 font-mono tabular-nums text-sm font-semibold text-[#F4F7F4]">
+                <div className="border-x border-[#E4E4E7]">
+                  <div className="text-[11px] text-amber-700 font-medium">Belum Lunas</div>
+                  <div className="mt-0.5 font-mono tabular-nums text-sm font-semibold text-[#0A0A0B]">
                     {summary.partialCount}
                   </div>
                 </div>
                 <div>
-                  <div className="text-[11px] text-[#9AA89D] font-medium">Belum Bayar</div>
-                  <div className="mt-0.5 font-mono tabular-nums text-sm font-semibold text-[#F4F7F4]">
+                  <div className="text-[11px] text-[#52525B] font-medium">Belum Bayar</div>
+                  <div className="mt-0.5 font-mono tabular-nums text-sm font-semibold text-[#0A0A0B]">
                     {summary.unpaidCount}
                   </div>
                 </div>
@@ -424,20 +425,20 @@ export function DashboardView({
           )}
         </section>
 
-        <section className="lg:col-span-3 rounded-2xl sm:rounded-xl border border-[#232E25] bg-[#111612] p-4 sm:p-5 flex flex-col">
+        <section className="lg:col-span-3 rounded-2xl sm:rounded-xl border border-[#E4E4E7] bg-white p-4 sm:p-5 flex flex-col">
           <div className="mb-3 flex items-center justify-between gap-2">
             <div className="min-w-0">
-              <h2 className="font-display text-sm font-semibold text-[#F4F7F4]">
+              <h2 className="font-display text-sm font-semibold text-[#0A0A0B]">
                 Progres per Kategori
               </h2>
-              <p className="mt-0.5 text-xs text-[#8C9B8F]">
+              <p className="mt-0.5 text-xs text-[#63636B]">
                 Pilih kategori untuk mencatat pembayaran
               </p>
             </div>
             <button
               type="button"
               onClick={() => onNavigate('categories')}
-              className="inline-flex min-h-[40px] items-center gap-1 px-1 text-xs font-medium text-[#7CFC00] hover:underline whitespace-nowrap shrink-0"
+              className="inline-flex min-h-[40px] items-center gap-1 px-1 text-xs font-medium text-[#0A0A0B] hover:underline whitespace-nowrap shrink-0"
             >
               <span>Kelola</span>
               <ArrowRight className="h-3.5 w-3.5" />
@@ -445,11 +446,11 @@ export function DashboardView({
           </div>
 
           {categories.length === 0 ? (
-            <div className="flex flex-1 min-h-[160px] sm:min-h-[200px] items-center justify-center text-xs text-[#8C9B8F]">
-              Belum ada kategori iuran dibuat.
+            <div className="flex flex-1 min-h-[160px] sm:min-h-[200px] items-center justify-center text-xs text-[#63636B]">
+              Belum ada kategori dibuat.
             </div>
           ) : (
-            <div className="divide-y divide-[#232E25]">
+            <div className="divide-y divide-[#E4E4E7]">
               {categories.slice(0, 6).map((cat) => {
                 const status =
                   cat.totalCollected === 0
@@ -462,18 +463,18 @@ export function DashboardView({
                     key={cat.id}
                     type="button"
                     onClick={() => onOpenCategory(cat.id)}
-                    className="group w-full py-3.5 text-left transition-colors active:bg-[#161D17] hover:bg-[#161D17] -mx-2 px-2 rounded-xl sm:rounded-lg"
+                    className="group w-full py-3.5 text-left transition-colors active:bg-[#F4F4F5] hover:bg-[#F4F4F5] -mx-2 px-2 rounded-xl sm:rounded-lg"
                   >
                     <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 sm:gap-3">
                       <div className="min-w-0">
-                        <span className="text-sm font-medium text-[#F4F7F4] group-hover:text-[#7CFC00] transition-colors block sm:inline truncate">
+                        <span className="text-sm font-medium text-[#0A0A0B] group-hover:underline transition-colors block sm:inline truncate">
                           {cat.name}
                         </span>
-                        <span className="sm:ml-2 text-[11px] text-[#8C9B8F]">
+                        <span className="sm:ml-2 text-[11px] text-[#63636B]">
                           {cat.participantCount} peserta · {cat.status === 'active' ? 'Aktif' : 'Tidak Aktif'}
                         </span>
                       </div>
-                      <span className="font-mono tabular-nums text-xs text-[#CBD4CD] shrink-0">
+                      <span className="font-mono tabular-nums text-xs text-[#27272A] shrink-0">
                         {formatRupiah(cat.totalCollected)} / {formatRupiah(cat.totalTarget)}
                       </span>
                     </div>
@@ -489,15 +490,15 @@ export function DashboardView({
       </div>
 
       {/* Recent Payments */}
-      <section className="rounded-2xl sm:rounded-xl border border-[#232E25] bg-[#111612] p-4 sm:p-5">
+      <section className="rounded-2xl sm:rounded-xl border border-[#E4E4E7] bg-white p-4 sm:p-5">
         <div className="mb-2 flex items-center justify-between gap-2">
-          <h2 className="font-display text-sm font-semibold text-[#F4F7F4]">
+          <h2 className="font-display text-sm font-semibold text-[#0A0A0B]">
             Pembayaran Terbaru
           </h2>
           <button
             type="button"
             onClick={() => onNavigate('transactions')}
-            className="inline-flex min-h-[40px] items-center gap-1 px-1 text-xs font-medium text-[#7CFC00] hover:underline whitespace-nowrap shrink-0"
+            className="inline-flex min-h-[40px] items-center gap-1 px-1 text-xs font-medium text-[#0A0A0B] hover:underline whitespace-nowrap shrink-0"
           >
             <span>Lihat Semua</span>
             <ArrowRight className="h-3.5 w-3.5" />
@@ -505,28 +506,28 @@ export function DashboardView({
         </div>
 
         {recentPayments.length === 0 ? (
-          <p className="py-6 text-center text-xs text-[#8C9B8F]">
+          <p className="py-6 text-center text-xs text-[#63636B]">
             Belum ada transaksi pembayaran tercatat.
           </p>
         ) : (
-          <div className="divide-y divide-[#232E25]">
+          <div className="divide-y divide-[#E4E4E7]">
             {recentPayments.map((pay) => (
               <button
                 key={pay.id}
                 type="button"
                 onClick={() => onOpenPerson(pay.personId)}
-                className="flex w-full min-h-[58px] items-center justify-between gap-3 py-3 -mx-2 px-2 rounded-xl sm:rounded-lg text-left transition-colors active:bg-[#161D17] hover:bg-[#161D17]"
+                className="flex w-full min-h-[58px] items-center justify-between gap-3 py-3 -mx-2 px-2 rounded-xl sm:rounded-lg text-left transition-colors active:bg-[#F4F4F5] hover:bg-[#F4F4F5]"
               >
                 <div className="min-w-0">
-                  <div className="text-sm font-medium text-[#F4F7F4] truncate">
+                  <div className="text-sm font-medium text-[#0A0A0B] truncate">
                     {pay.personName}
                   </div>
-                  <div className="mt-0.5 text-xs text-[#8C9B8F] truncate">
+                  <div className="mt-0.5 text-xs text-[#63636B] truncate">
                     {pay.categoryName} · {formatDateID(pay.paymentDate)} · {pay.paymentMethod}
                     {pay.isOverpayment ? ' · Lebih bayar' : ''}
                   </div>
                 </div>
-                <div className="font-mono tabular-nums text-sm font-semibold text-[#7CFC00] shrink-0">
+                <div className="font-mono tabular-nums text-sm font-semibold text-emerald-700 shrink-0">
                   +{formatRupiah(pay.amount)}
                 </div>
               </button>

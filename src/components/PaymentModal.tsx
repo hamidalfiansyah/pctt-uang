@@ -167,7 +167,7 @@ export function PaymentModal({
               type="button"
               disabled={submitting}
               onClick={onClose}
-              className="min-h-[46px] sm:min-h-[42px] rounded-xl sm:rounded-lg border border-[#232E25] px-4 text-sm font-medium text-[#CBD4CD] transition-colors active:bg-[#1B241D] hover:bg-[#1B241D] hover:text-[#F4F7F4] disabled:opacity-50"
+              className="min-h-[46px] sm:min-h-[42px] rounded-xl sm:rounded-lg border border-[#E4E4E7] px-4 text-sm font-medium text-[#27272A] transition-colors active:bg-[#EAEAEF] hover:bg-[#EAEAEF] hover:text-[#0A0A0B] disabled:opacity-50"
             >
               Batal
             </button>
@@ -175,7 +175,7 @@ export function PaymentModal({
               type="submit"
               form={formId}
               disabled={submitting}
-              className="min-h-[46px] sm:min-h-[42px] rounded-xl sm:rounded-lg bg-[#7CFC00] px-5 text-sm font-semibold text-[#090C0A] transition-colors active:bg-[#6EE000] hover:bg-[#6EE000] disabled:opacity-60"
+              className="min-h-[46px] sm:min-h-[42px] rounded-xl sm:rounded-lg bg-[#0A0A0B] px-5 text-sm font-semibold text-white transition-colors active:bg-[#27272A] hover:bg-[#27272A] disabled:opacity-60"
             >
               {submitting
                 ? 'Menyimpan...'
@@ -197,22 +197,22 @@ export function PaymentModal({
           {!isEdit &&
           context.targetAmount !== undefined &&
           context.currentPaid !== undefined ? (
-            <div className="grid grid-cols-3 gap-1 rounded-xl border border-[#232E25] bg-[#0D110E] p-3 text-center">
+            <div className="grid grid-cols-3 gap-1 rounded-xl border border-[#E4E4E7] bg-[#F7F7F8] p-3 text-center">
               <div className="min-w-0 px-0.5">
-                <div className="text-[11px] text-[#8C9B8F]">Target</div>
-                <div className="mt-0.5 font-mono tabular-nums text-[11px] sm:text-xs font-medium text-[#F4F7F4] truncate">
+                <div className="text-[11px] text-[#63636B]">Target</div>
+                <div className="mt-0.5 font-mono tabular-nums text-[11px] sm:text-xs font-medium text-[#0A0A0B] truncate">
                   {formatRupiah(context.targetAmount)}
                 </div>
               </div>
-              <div className="min-w-0 border-x border-[#232E25] px-1">
-                <div className="text-[11px] text-[#8C9B8F]">Dibayar</div>
-                <div className="mt-0.5 font-mono tabular-nums text-[11px] sm:text-xs font-medium text-[#7CFC00] truncate">
+              <div className="min-w-0 border-x border-[#E4E4E7] px-1">
+                <div className="text-[11px] text-[#63636B]">Dibayar</div>
+                <div className="mt-0.5 font-mono tabular-nums text-[11px] sm:text-xs font-medium text-emerald-700 truncate">
                   {formatRupiah(context.currentPaid)}
                 </div>
               </div>
               <div className="min-w-0 px-0.5">
-                <div className="text-[11px] text-[#8C9B8F]">Sisa</div>
-                <div className="mt-0.5 font-mono tabular-nums text-[11px] sm:text-xs font-medium text-amber-400 truncate">
+                <div className="text-[11px] text-[#63636B]">Sisa</div>
+                <div className="mt-0.5 font-mono tabular-nums text-[11px] sm:text-xs font-medium text-amber-700 truncate">
                   {formatRupiah(remaining ?? 0)}
                 </div>
               </div>
@@ -220,17 +220,17 @@ export function PaymentModal({
           ) : null}
 
           {formError ? (
-            <div className="rounded-xl border border-red-500/30 bg-red-500/10 px-3.5 py-2.5 text-xs text-red-200">
+            <div className="rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs text-red-700">
               {formError}
             </div>
           ) : null}
 
           <div className="space-y-1.5">
-            <label className="block text-xs font-medium text-[#CBD4CD]">
+            <label className="block text-xs font-medium text-[#27272A]">
               Nominal Pembayaran (Rp)
             </label>
             <div className="relative">
-              <span className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 font-mono text-sm text-[#8C9B8F]">
+              <span className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 font-mono text-sm text-[#63636B]">
                 Rp
               </span>
               <input
@@ -240,7 +240,7 @@ export function PaymentModal({
                 value={amountInput}
                 onChange={(e) => setAmountInput(formatDigitsInput(e.target.value))}
                 placeholder="0"
-                className="w-full min-h-[48px] rounded-xl border border-[#232E25] bg-[#0D110E] pl-10 pr-3.5 font-mono tabular-nums text-lg font-semibold text-[#F4F7F4] placeholder-[#5B685E] outline-none transition-colors focus:border-[#7CFC00]"
+                className="w-full min-h-[48px] rounded-xl border border-[#E4E4E7] bg-[#F7F7F8] pl-10 pr-3.5 font-mono tabular-nums text-lg font-semibold text-[#0A0A0B] placeholder-[#8E8E93] outline-none transition-colors focus:border-[#0A0A0B]"
               />
             </div>
             {!isEdit && remaining !== null && remaining > 0 ? (
@@ -248,7 +248,7 @@ export function PaymentModal({
                 <button
                   type="button"
                   onClick={() => setAmountInput(formatDigitsInput(String(remaining)))}
-                  className="min-h-[38px] rounded-lg border border-[#232E25] bg-[#161D17] px-3 py-1.5 text-xs font-medium text-[#CBD4CD] active:border-[#7CFC00]/60 active:text-[#7CFC00] hover:border-[#7CFC00]/50 hover:text-[#7CFC00]"
+                  className="min-h-[38px] rounded-lg border border-[#E4E4E7] bg-[#F4F4F5] px-3 py-1.5 text-xs font-medium text-[#27272A] active:border-[#0A0A0B]/50 active:text-[#0A0A0B] hover:border-[#0A0A0B]/40 hover:text-[#0A0A0B]"
                 >
                   Lunas ({formatRupiah(remaining)})
                 </button>
@@ -260,7 +260,7 @@ export function PaymentModal({
                         formatDigitsInput(String(Math.round(remaining / 2))),
                       )
                     }
-                    className="min-h-[38px] rounded-lg border border-[#232E25] bg-[#161D17] px-3 py-1.5 text-xs font-medium text-[#CBD4CD] active:border-[#7CFC00]/60 active:text-[#7CFC00] hover:border-[#7CFC00]/50 hover:text-[#7CFC00]"
+                    className="min-h-[38px] rounded-lg border border-[#E4E4E7] bg-[#F4F4F5] px-3 py-1.5 text-xs font-medium text-[#27272A] active:border-[#0A0A0B]/50 active:text-[#0A0A0B] hover:border-[#0A0A0B]/40 hover:text-[#0A0A0B]"
                   >
                     50% ({formatRupiah(Math.round(remaining / 2))})
                   </button>
@@ -271,7 +271,7 @@ export function PaymentModal({
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
             <div className="space-y-1.5">
-              <label className="block text-xs font-medium text-[#CBD4CD]">
+              <label className="block text-xs font-medium text-[#27272A]">
                 Tanggal Pembayaran
               </label>
               <input
@@ -279,18 +279,18 @@ export function PaymentModal({
                 required
                 value={paymentDate}
                 onChange={(e) => setPaymentDate(e.target.value)}
-                className="w-full min-h-[46px] rounded-xl border border-[#232E25] bg-[#0D110E] px-3 font-mono text-base sm:text-sm text-[#F4F7F4] outline-none transition-colors focus:border-[#7CFC00]"
+                className="w-full min-h-[46px] rounded-xl border border-[#E4E4E7] bg-[#F7F7F8] px-3 font-mono text-base sm:text-sm text-[#0A0A0B] outline-none transition-colors focus:border-[#0A0A0B]"
               />
             </div>
 
             <div className="space-y-1.5">
-              <label className="block text-xs font-medium text-[#CBD4CD]">
+              <label className="block text-xs font-medium text-[#27272A]">
                 Metode Pembayaran
               </label>
               <select
                 value={paymentMethod}
                 onChange={(e) => setPaymentMethod(e.target.value as PaymentMethod)}
-                className="w-full min-h-[46px] rounded-xl border border-[#232E25] bg-[#0D110E] px-3 text-base sm:text-sm text-[#F4F7F4] outline-none transition-colors focus:border-[#7CFC00]"
+                className="w-full min-h-[46px] rounded-xl border border-[#E4E4E7] bg-[#F7F7F8] px-3 text-base sm:text-sm text-[#0A0A0B] outline-none transition-colors focus:border-[#0A0A0B]"
               >
                 {METHODS.map((m) => (
                   <option key={m} value={m}>
@@ -302,7 +302,7 @@ export function PaymentModal({
           </div>
 
           <div className="space-y-1.5">
-            <label className="block text-xs font-medium text-[#CBD4CD]">
+            <label className="block text-xs font-medium text-[#27272A]">
               Keterangan (opsional)
             </label>
             <input
@@ -311,7 +311,7 @@ export function PaymentModal({
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               placeholder="Contoh: Cicilan tahap 1"
-              className="w-full min-h-[46px] rounded-xl border border-[#232E25] bg-[#0D110E] px-3 text-base sm:text-sm text-[#F4F7F4] placeholder-[#5B685E] outline-none transition-colors focus:border-[#7CFC00]"
+              className="w-full min-h-[46px] rounded-xl border border-[#E4E4E7] bg-[#F7F7F8] px-3 text-base sm:text-sm text-[#0A0A0B] placeholder-[#8E8E93] outline-none transition-colors focus:border-[#0A0A0B]"
             />
           </div>
         </form>

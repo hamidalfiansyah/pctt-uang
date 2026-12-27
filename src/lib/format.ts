@@ -75,24 +75,24 @@ export function getStatusLabel(status: PaymentStatus): string {
 export function getStatusTextClass(status: PaymentStatus): string {
   switch (status) {
     case 'LUNAS':
-      return 'text-[#7CFC00]';
+      return 'text-emerald-700';
     case 'BELUM_LUNAS':
-      return 'text-amber-400';
+      return 'text-amber-700';
     case 'BELUM_BAYAR':
     default:
-      return 'text-[#8C9B8F]';
+      return 'text-[#52525B]';
   }
 }
 
 export function getStatusBarClass(status: PaymentStatus): string {
   switch (status) {
     case 'LUNAS':
-      return 'bg-[#7CFC00]';
+      return 'bg-emerald-600';
     case 'BELUM_LUNAS':
-      return 'bg-amber-400';
+      return 'bg-amber-500';
     case 'BELUM_BAYAR':
     default:
-      return 'bg-[#364439]';
+      return 'bg-[#D4D4D8]';
   }
 }
 

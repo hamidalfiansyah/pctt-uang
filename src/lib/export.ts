@@ -14,7 +14,7 @@ export function exportCategoryReportExcel(report: ReportCategoryResponse): void 
   const wb = XLSX.utils.book_new();
 
   const summaryRows = [
-    ['LAPORAN KATEGORI IURAN'],
+    ['LAPORAN KATEGORI'],
     ['Organisasi / Grup', report.organizationName],
     ['Nama Kategori', report.category.name],
     ['Deskripsi', report.category.description || '-'],
@@ -149,7 +149,7 @@ export function exportCategoryReportPDF(report: ReportCategoryResponse): void {
         `${report.category.paidCount} / ${report.category.partialCount} / ${report.category.unpaidCount}`,
       ],
     ],
-    headStyles: { fillColor: [17, 22, 18], textColor: [244, 247, 244] },
+    headStyles: { fillColor: [10, 10, 11], textColor: [255, 255, 255] },
   });
 
   const allParticipants = [
@@ -174,7 +174,7 @@ export function exportCategoryReportPDF(report: ReportCategoryResponse): void {
       getStatusLabel(p.status),
     ]),
     styles: { fontSize: 8.5 },
-    headStyles: { fillColor: [17, 22, 18], textColor: [244, 247, 244] },
+    headStyles: { fillColor: [10, 10, 11], textColor: [255, 255, 255] },
   });
 
   if (report.payments.length > 0) {
@@ -193,7 +193,7 @@ export function exportCategoryReportPDF(report: ReportCategoryResponse): void {
         pay.description || (pay.isOverpayment ? 'Kelebihan bayar' : '-'),
       ]),
       styles: { fontSize: 8.5 },
-      headStyles: { fillColor: [17, 22, 18], textColor: [244, 247, 244] },
+      headStyles: { fillColor: [10, 10, 11], textColor: [255, 255, 255] },
     });
   }
 
@@ -224,7 +224,7 @@ export function exportPersonReportPDF(report: ReportPersonResponse): void {
       ['Progress', `${report.totals.progress}%`],
       ['Status', getStatusLabel(report.totals.status)],
     ],
-    headStyles: { fillColor: [17, 22, 18], textColor: [244, 247, 244] },
+    headStyles: { fillColor: [10, 10, 11], textColor: [255, 255, 255] },
   });
 
   const afterSummary = (doc as unknown as { lastAutoTable?: { finalY: number } }).lastAutoTable?.finalY ?? 85;
@@ -243,7 +243,7 @@ export function exportPersonReportPDF(report: ReportPersonResponse): void {
       getStatusLabel(c.status),
     ]),
     styles: { fontSize: 8.5 },
-    headStyles: { fillColor: [17, 22, 18], textColor: [244, 247, 244] },
+    headStyles: { fillColor: [10, 10, 11], textColor: [255, 255, 255] },
   });
 
   if (report.payments.length > 0) {
@@ -262,7 +262,7 @@ export function exportPersonReportPDF(report: ReportPersonResponse): void {
         pay.description || (pay.isOverpayment ? 'Kelebihan bayar' : '-'),
       ]),
       styles: { fontSize: 8.5 },
-      headStyles: { fillColor: [17, 22, 18], textColor: [244, 247, 244] },
+      headStyles: { fillColor: [10, 10, 11], textColor: [255, 255, 255] },
     });
   }
 

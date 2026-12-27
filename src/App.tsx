@@ -19,10 +19,10 @@ const PAGE_TITLES: Record<NavSection, { title: string; subtitle: string }> = {
   },
   people: {
     title: 'Data Peserta',
-    subtitle: 'Kelola identitas peserta lintas berbagai kategori iuran',
+    subtitle: 'Kelola identitas peserta lintas berbagai kategori',
   },
   categories: {
-    title: 'Kategori Iuran',
+    title: 'Kategori',
     subtitle: 'Atur kategori terpisah dan klik nama peserta untuk mencatat pembayaran',
   },
   transactions: {

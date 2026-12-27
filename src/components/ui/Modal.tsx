@@ -48,31 +48,31 @@ export function Modal({
       aria-label={title}
     >
       <div
-        className="absolute inset-0 bg-black/75 backdrop-blur-xs"
+        className="absolute inset-0 bg-black/40 backdrop-blur-xs"
         onClick={onClose}
       />
       <div
-        className={`relative z-10 flex w-full ${maxWidthClass} max-h-full sm:max-h-[90dvh] flex-col overflow-hidden rounded-t-3xl sm:rounded-2xl border-t sm:border border-[#232E25] bg-[#111612] text-[#F4F7F4] shadow-2xl animate-sheet-up sm:animate-fade-up`}
+        className={`relative z-10 flex w-full ${maxWidthClass} max-h-full sm:max-h-[90dvh] flex-col overflow-hidden rounded-t-3xl sm:rounded-2xl border-t sm:border border-[#E4E4E7] bg-white text-[#0A0A0B] shadow-xl shadow-black/10 animate-sheet-up sm:animate-fade-up`}
       >
         {/* Pinned Header + mobile grab handle */}
-        <div className="shrink-0 border-b border-[#232E25] bg-[#111612]">
+        <div className="shrink-0 border-b border-[#E4E4E7] bg-white">
           <div className="sm:hidden flex justify-center pt-2.5 pb-1">
-            <div className="h-1 w-10 rounded-full bg-[#2F3E32]" />
+            <div className="h-1 w-10 rounded-full bg-[#D4D4D8]" />
           </div>
           <div className="flex items-center justify-between gap-3 px-4 pt-2 pb-3 sm:px-5 sm:py-4">
             <div className="min-w-0">
-              <h2 className="font-display text-base font-semibold tracking-tight text-[#F4F7F4] truncate">
+              <h2 className="font-display text-base font-semibold tracking-tight text-[#0A0A0B] truncate">
                 {title}
               </h2>
               {subtitle ? (
-                <p className="mt-0.5 text-xs text-[#9AA89D] truncate">{subtitle}</p>
+                <p className="mt-0.5 text-xs text-[#52525B] truncate">{subtitle}</p>
               ) : null}
             </div>
             <button
               type="button"
               onClick={onClose}
               aria-label="Tutup dialog"
-              className="flex h-11 w-11 sm:h-9 sm:w-9 -mr-1.5 sm:mr-0 shrink-0 items-center justify-center rounded-xl sm:rounded-lg text-[#9AA89D] transition-colors active:bg-[#1B241D] hover:bg-[#1B241D] hover:text-[#F4F7F4]"
+              className="flex h-11 w-11 sm:h-9 sm:w-9 -mr-1.5 sm:mr-0 shrink-0 items-center justify-center rounded-xl sm:rounded-lg text-[#52525B] transition-colors active:bg-[#EAEAEF] hover:bg-[#EAEAEF] hover:text-[#0A0A0B]"
             >
               <X className="h-5 w-5 sm:h-4 sm:w-4" />
             </button>
@@ -90,7 +90,7 @@ export function Modal({
 
         {/* Optional pinned bottom sheet footer for thumb-zone actions */}
         {footer ? (
-          <div className="shrink-0 border-t border-[#232E25] bg-[#111612] px-4 py-3 pb-[calc(0.75rem+env(safe-area-inset-bottom,0px))] sm:px-5 sm:py-4 sm:pb-4">
+          <div className="shrink-0 border-t border-[#E4E4E7] bg-white px-4 py-3 pb-[calc(0.75rem+env(safe-area-inset-bottom,0px))] sm:px-5 sm:py-4 sm:pb-4">
             {footer}
           </div>
         ) : null}

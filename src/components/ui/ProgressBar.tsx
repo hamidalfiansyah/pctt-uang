@@ -26,12 +26,12 @@ export function ProgressBar({
           <span className={`font-medium ${getStatusTextClass(status)}`}>
             {getStatusLabel(status)}
           </span>
-          <span className="font-mono tabular-nums text-[#CBD4CD]">
+          <span className="font-mono tabular-nums text-[#27272A]">
             {formattedPct}
           </span>
         </div>
       ) : null}
-      <div className={`w-full overflow-hidden rounded-full bg-[#1C251E] ${heightClass}`}>
+      <div className={`w-full overflow-hidden rounded-full bg-[#E4E4E7] ${heightClass}`}>
         <div
           className={`${heightClass} rounded-full transition-[width] duration-300 ease-out ${getStatusBarClass(status)}`}
           style={{ width: `${clampedWidth}%` }}
