@@ -1,10 +1,10 @@
-const CACHE_NAME = 'catatan-kas-v1';
+const CACHE_NAME = 'catatan-kas-v3';
 
 const APP_SHELL_ASSETS = [
   '/',
   '/index.html',
   '/manifest.webmanifest',
-  '/icon.svg',
+  '/favicon.ico',
   '/pwa-192x192.png',
   '/pwa-512x512.png',
   '/pwa-maskable-512x512.png',

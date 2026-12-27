@@ -1,7 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Download, Trash2, Upload } from 'lucide-react';
 import { ConfirmDialog } from './ui/ConfirmDialog';
-import { PWAInstallSection } from './PWAInstallButton';
 import { formatDateTimeID, todayISO } from '../lib/format';
 import {
   exportBackupJson,
@@ -174,8 +173,6 @@ export function SettingsView({
           </button>
         </form>
       </section>
-
-      <PWAInstallSection variant="card" />
 
       <section className="rounded-2xl sm:rounded-xl border border-[#E4E4E7] bg-white p-4 sm:p-5 md:p-6 space-y-4">
         <div>

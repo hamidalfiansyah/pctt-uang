@@ -12,7 +12,6 @@ import {
   X,
   MoreHorizontal,
 } from 'lucide-react';
-import { PWAInstallSection } from './PWAInstallButton';
 
 export type NavSection =
   | 'dashboard'
@@ -92,13 +91,12 @@ export function AppShell({
             onClick={() => handleSelect('dashboard')}
             className="flex items-center gap-2.5 overflow-hidden text-left"
           >
-            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#0A0A0B] text-white">
-              <svg viewBox="0 0 24 24" className="h-4.5 w-4.5" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M4 19h16" />
-                <path d="M7 15v-4" />
-                <path d="M12 15V7" />
-                <path d="M17 15v-6" />
-              </svg>
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-[#E4E4E7] bg-white p-0.5">
+              <img
+                src="/pwa-192x192.png"
+                alt={organizationName}
+                className="h-full w-full object-contain"
+              />
             </div>
             {!collapsed ? (
               <div className="min-w-0">
@@ -166,13 +164,12 @@ export function AppShell({
           <aside className="relative z-10 flex w-[280px] max-w-[82vw] flex-col border-r border-[#E4E4E7] bg-[#F7F7F8] pt-safe pb-safe">
             <div className="flex h-13 items-center justify-between border-b border-[#E4E4E7] px-4">
               <div className="flex items-center gap-2.5 min-w-0">
-                <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-[#0A0A0B] text-white">
-                  <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M4 19h16" />
-                    <path d="M7 15v-4" />
-                    <path d="M12 15V7" />
-                    <path d="M17 15v-6" />
-                  </svg>
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-[#E4E4E7] bg-white p-0.5">
+                  <img
+                    src="/pwa-192x192.png"
+                    alt={organizationName}
+                    className="h-full w-full object-contain"
+                  />
                 </div>
                 <div className="min-w-0">
                   <div className="font-display text-sm font-bold text-[#0A0A0B] truncate">
@@ -269,7 +266,6 @@ export function AppShell({
                   </div>
                 </div>
               </button>
-              <PWAInstallSection variant="menu-item" />
             </div>
             <div className="mt-3 border-t border-[#E4E4E7] pt-3 px-2 text-center text-[11px] text-[#63636B]">
               {organizationName} · Data tersimpan di perangkat ini
